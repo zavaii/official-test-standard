@@ -1,0 +1,97 @@
+{
+  "source": "https://qaqc.nier.go.kr/qaqcnew/standard/standardlist.do",
+  "downloaded_at": "2026-05-13 01:05:24 +0900",
+  "fields": [
+    {
+      "field_code": "009",
+      "field": "01_대기오염",
+      "listed": 257,
+      "downloaded": 257,
+      "no_attachment": 0
+    },
+    {
+      "field_code": "003",
+      "field": "02_실내공기질",
+      "listed": 20,
+      "downloaded": 20,
+      "no_attachment": 0
+    },
+    {
+      "field_code": "008",
+      "field": "03_수질오염",
+      "listed": 343,
+      "downloaded": 346,
+      "no_attachment": 0
+    },
+    {
+      "field_code": "004",
+      "field": "04_먹는물수질",
+      "listed": 154,
+      "downloaded": 155,
+      "no_attachment": 0
+    },
+    {
+      "field_code": "001",
+      "field": "05_토양오염",
+      "listed": 65,
+      "downloaded": 65,
+      "no_attachment": 0
+    },
+    {
+      "field_code": "010",
+      "field": "06_악취",
+      "listed": 28,
+      "downloaded": 28,
+      "no_attachment": 0
+    },
+    {
+      "field_code": "006",
+      "field": "07_폐기물",
+      "listed": 88,
+      "downloaded": 88,
+      "no_attachment": 0
+    },
+    {
+      "field_code": "011",
+      "field": "08_빛공해",
+      "listed": 5,
+      "downloaded": 5,
+      "no_attachment": 0
+    },
+    {
+      "field_code": "005",
+      "field": "09_소음진동",
+      "listed": 16,
+      "downloaded": 16,
+      "no_attachment": 0
+    },
+    {
+      "field_code": "002",
+      "field": "10_잔류성유기오염물질",
+      "listed": 54,
+      "downloaded": 54,
+      "no_attachment": 0
+    },
+    {
+      "field_code": "007",
+      "field": "11_유해화학물질",
+      "listed": 123,
+      "downloaded": 123,
+      "no_attachment": 0
+    },
+    {
+      "field_code": "012",
+      "field": "12_환경유해인자",
+      "listed": 61,
+      "downloaded": 62,
+      "no_attachment": 0
+    },
+    {
+      "field_code": "013",
+      "field": "13_온실가스",
+      "listed": 24,
+      "downloaded": 23,
+      "no_attachment": 1
+    }
+  ]
+}

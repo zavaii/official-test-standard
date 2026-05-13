@@ -1,0 +1,15 @@
+﻿admRulSeq,attachment_count,file_name,file_size,folder,group,ministry,note,source_url,status,summary,title
+2100000276186,1,,,01_식품의_기준_및_규격_현행_20260316,law,식품의약품안전처,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000276186&chrClsCd=010201,ok,"[시행 2026. 3. 16.] [식품의약품안전처고시 제2026-21호, 2026. 3. 16., 일부개정]",식품의 기준 및 규격
+2100000272902,1,,,02_식품의_기준_및_규격_앞으로시행_20261001,law,식품의약품안전처,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000272902&chrClsCd=010201,ok,"[시행 2026. 10. 1.] [식품의약품안전처고시 제2026-1호, 2026. 1. 13., 일부개정]",식품의 기준 및 규격
+2100000268862,2,,,03_식품첨가물의_기준_및_규격,law,식품의약품안전처,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000268862&chrClsCd=010201,ok,"[시행 2025. 11. 26.] [식품의약품안전처고시 제2025-76호, 2025. 11. 26., 전부개정]",식품첨가물의 기준 및 규격
+2100000257052,6,,,04_대한민국약전,law,식품의약품안전처,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000257052&chrClsCd=010201,ok,"[시행 2025. 6. 28.] [식품의약품안전처고시 제2025-18호, 2025. 3. 27., 일부개정]",대한민국약전
+2100000251420,6,,,05_대한민국약전외한약_생약_규격집,law,식품의약품안전처,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000251420&chrClsCd=010201,ok,"[시행 2024. 12. 24.] [식품의약품안전처고시 제2024-85호, 2024. 12. 24., 일부개정]",대한민국약전외한약(생약)규격집
+2100000276068,2,,,06_화장품_안전기준_등에_관한_규정,law,식품의약품안전처,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000276068&chrClsCd=010201,ok,"[시행 2026. 3. 18.] [식품의약품안전처고시 제2026-19호, 2026. 3. 18., 일부개정]",화장품 안전기준 등에 관한 규정
+2100000274556,2,,,01_수산물_수산가공품_검사기준에_관한_고시,law,해양수산부_국립수산물품질관리원,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000274556&chrClsCd=010201,ok,"[시행 2026. 2. 11.] [국립수산물품질관리원고시 제2026-3호, 2026. 2. 11., 일부개정]",수산물ㆍ수산가공품 검사기준에 관한 고시
+2100000262400,4,,,01_비료_공정규격_설정,law,농촌진흥청,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000262400&chrClsCd=010201,ok,"[시행 2025. 8. 23.] [농촌진흥청고시 제2025-17호, 2025. 7. 24., 일부개정]",비료 공정규격 설정
+2100000260210,4,,,01_건설공사_품질관리_업무지침,law,국토교통부,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000260210&chrClsCd=010201,ok,"[시행 2025. 6. 12.] [국토교통부고시 제2025-311호, 2025. 6. 12., 일부개정]",건설공사 품질관리 업무지침
+,,농약잔류허용기준+한국+엑셀_20260513.xls,2736431,07_농약잔류허용기준_분석정보,external,식품의약품안전처,식품안전나라 잔류물질정보에서 제공하는 농약잔류허용기준 한국 엑셀저장.,https://www.foodsafetykorea.go.kr/residue/prd/info/excelSaveNotUsKr.do?menuKey=1&subMenuKey=9&searchFlag=prd&excelSave=1&excelSaveInput=,ok,,농약잔류허용기준 한국 엑셀
+,,농약분석정보_GC분석조건.html,39967,07_농약잔류허용기준_분석정보,external,식품의약품안전처,식품안전나라 잔류물질정보 농약분석정보 HTML 원문.,https://www.foodsafetykorea.go.kr/residue/prd/manual/gcRule.do?menuKey=1&subMenuKey=322,ok,,농약분석정보 GC 분석조건
+,,농약분석정보_GC분석정보.html,55010,07_농약잔류허용기준_분석정보,external,식품의약품안전처,식품안전나라 잔류물질정보 농약분석정보 HTML 원문.,https://www.foodsafetykorea.go.kr/residue/prd/manual/gcInfo.do?menuKey=1&subMenuKey=322,ok,,농약분석정보 GC 분석정보
+,,농약분석정보_HPLC분석조건.html,40351,07_농약잔류허용기준_분석정보,external,식품의약품안전처,식품안전나라 잔류물질정보 농약분석정보 HTML 원문.,https://www.foodsafetykorea.go.kr/residue/prd/manual/hplcRule.do?menuKey=1&subMenuKey=322,ok,,농약분석정보 HPLC 분석조건
+,,농약분석정보_HPLC분석정보.html,38886,07_농약잔류허용기준_분석정보,external,식품의약품안전처,식품안전나라 잔류물질정보 농약분석정보 HTML 원문.,https://www.foodsafetykorea.go.kr/residue/prd/manual/hplcInfo.do?menuKey=1&subMenuKey=322,ok,,농약분석정보 HPLC 분석정보

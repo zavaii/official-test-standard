@@ -1,0 +1,162 @@
+{
+  "downloaded_at": "2026-05-13 01:31:34 +0900",
+  "success_count": 14,
+  "error_count": 0,
+  "errors": [],
+  "items": [
+    {
+      "group": "law",
+      "ministry": "식품의약품안전처",
+      "folder": "01_식품의_기준_및_규격_현행_20260316",
+      "title": "식품의 기준 및 규격",
+      "admRulSeq": "2100000276186",
+      "summary": "[시행 2026. 3. 16.] [식품의약품안전처고시 제2026-21호, 2026. 3. 16., 일부개정]",
+      "attachment_count": 1,
+      "source_url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000276186&chrClsCd=010201",
+      "status": "ok"
+    },
+    {
+      "group": "law",
+      "ministry": "식품의약품안전처",
+      "folder": "02_식품의_기준_및_규격_앞으로시행_20261001",
+      "title": "식품의 기준 및 규격",
+      "admRulSeq": "2100000272902",
+      "summary": "[시행 2026. 10. 1.] [식품의약품안전처고시 제2026-1호, 2026. 1. 13., 일부개정]",
+      "attachment_count": 1,
+      "source_url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000272902&chrClsCd=010201",
+      "status": "ok"
+    },
+    {
+      "group": "law",
+      "ministry": "식품의약품안전처",
+      "folder": "03_식품첨가물의_기준_및_규격",
+      "title": "식품첨가물의 기준 및 규격",
+      "admRulSeq": "2100000268862",
+      "summary": "[시행 2025. 11. 26.] [식품의약품안전처고시 제2025-76호, 2025. 11. 26., 전부개정]",
+      "attachment_count": 2,
+      "source_url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000268862&chrClsCd=010201",
+      "status": "ok"
+    },
+    {
+      "group": "law",
+      "ministry": "식품의약품안전처",
+      "folder": "04_대한민국약전",
+      "title": "대한민국약전",
+      "admRulSeq": "2100000257052",
+      "summary": "[시행 2025. 6. 28.] [식품의약품안전처고시 제2025-18호, 2025. 3. 27., 일부개정]",
+      "attachment_count": 6,
+      "source_url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000257052&chrClsCd=010201",
+      "status": "ok"
+    },
+    {
+      "group": "law",
+      "ministry": "식품의약품안전처",
+      "folder": "05_대한민국약전외한약_생약_규격집",
+      "title": "대한민국약전외한약(생약)규격집",
+      "admRulSeq": "2100000251420",
+      "summary": "[시행 2024. 12. 24.] [식품의약품안전처고시 제2024-85호, 2024. 12. 24., 일부개정]",
+      "attachment_count": 6,
+      "source_url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000251420&chrClsCd=010201",
+      "status": "ok"
+    },
+    {
+      "group": "law",
+      "ministry": "식품의약품안전처",
+      "folder": "06_화장품_안전기준_등에_관한_규정",
+      "title": "화장품 안전기준 등에 관한 규정",
+      "admRulSeq": "2100000276068",
+      "summary": "[시행 2026. 3. 18.] [식품의약품안전처고시 제2026-19호, 2026. 3. 18., 일부개정]",
+      "attachment_count": 2,
+      "source_url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000276068&chrClsCd=010201",
+      "status": "ok"
+    },
+    {
+      "group": "law",
+      "ministry": "해양수산부_국립수산물품질관리원",
+      "folder": "01_수산물_수산가공품_검사기준에_관한_고시",
+      "title": "수산물ㆍ수산가공품 검사기준에 관한 고시",
+      "admRulSeq": "2100000274556",
+      "summary": "[시행 2026. 2. 11.] [국립수산물품질관리원고시 제2026-3호, 2026. 2. 11., 일부개정]",
+      "attachment_count": 2,
+      "source_url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000274556&chrClsCd=010201",
+      "status": "ok"
+    },
+    {
+      "group": "law",
+      "ministry": "농촌진흥청",
+      "folder": "01_비료_공정규격_설정",
+      "title": "비료 공정규격 설정",
+      "admRulSeq": "2100000262400",
+      "summary": "[시행 2025. 8. 23.] [농촌진흥청고시 제2025-17호, 2025. 7. 24., 일부개정]",
+      "attachment_count": 4,
+      "source_url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000262400&chrClsCd=010201",
+      "status": "ok"
+    },
+    {
+      "group": "law",
+      "ministry": "국토교통부",
+      "folder": "01_건설공사_품질관리_업무지침",
+      "title": "건설공사 품질관리 업무지침",
+      "admRulSeq": "2100000260210",
+      "summary": "[시행 2025. 6. 12.] [국토교통부고시 제2025-311호, 2025. 6. 12., 일부개정]",
+      "attachment_count": 4,
+      "source_url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000260210&chrClsCd=010201",
+      "status": "ok"
+    },
+    {
+      "group": "external",
+      "ministry": "식품의약품안전처",
+      "folder": "07_농약잔류허용기준_분석정보",
+      "title": "농약잔류허용기준 한국 엑셀",
+      "file_name": "농약잔류허용기준+한국+엑셀_20260513.xls",
+      "file_size": 2736431,
+      "source_url": "https://www.foodsafetykorea.go.kr/residue/prd/info/excelSaveNotUsKr.do?menuKey=1&subMenuKey=9&searchFlag=prd&excelSave=1&excelSaveInput=",
+      "note": "식품안전나라 잔류물질정보에서 제공하는 농약잔류허용기준 한국 엑셀저장.",
+      "status": "ok"
+    },
+    {
+      "group": "external",
+      "ministry": "식품의약품안전처",
+      "folder": "07_농약잔류허용기준_분석정보",
+      "title": "농약분석정보 GC 분석조건",
+      "file_name": "농약분석정보_GC분석조건.html",
+      "file_size": 39967,
+      "source_url": "https://www.foodsafetykorea.go.kr/residue/prd/manual/gcRule.do?menuKey=1&subMenuKey=322",
+      "note": "식품안전나라 잔류물질정보 농약분석정보 HTML 원문.",
+      "status": "ok"
+    },
+    {
+      "group": "external",
+      "ministry": "식품의약품안전처",
+      "folder": "07_농약잔류허용기준_분석정보",
+      "title": "농약분석정보 GC 분석정보",
+      "file_name": "농약분석정보_GC분석정보.html",
+      "file_size": 55010,
+      "source_url": "https://www.foodsafetykorea.go.kr/residue/prd/manual/gcInfo.do?menuKey=1&subMenuKey=322",
+      "note": "식품안전나라 잔류물질정보 농약분석정보 HTML 원문.",
+      "status": "ok"
+    },
+    {
+      "group": "external",
+      "ministry": "식품의약품안전처",
+      "folder": "07_농약잔류허용기준_분석정보",
+      "title": "농약분석정보 HPLC 분석조건",
+      "file_name": "농약분석정보_HPLC분석조건.html",
+      "file_size": 40351,
+      "source_url": "https://www.foodsafetykorea.go.kr/residue/prd/manual/hplcRule.do?menuKey=1&subMenuKey=322",
+      "note": "식품안전나라 잔류물질정보 농약분석정보 HTML 원문.",
+      "status": "ok"
+    },
+    {
+      "group": "external",
+      "ministry": "식품의약품안전처",
+      "folder": "07_농약잔류허용기준_분석정보",
+      "title": "농약분석정보 HPLC 분석정보",
+      "file_name": "농약분석정보_HPLC분석정보.html",
+      "file_size": 38886,
+      "source_url": "https://www.foodsafetykorea.go.kr/residue/prd/manual/hplcInfo.do?menuKey=1&subMenuKey=322",
+      "note": "식품안전나라 잔류물질정보 농약분석정보 HTML 원문.",
+      "status": "ok"
+    }
+  ]
+}

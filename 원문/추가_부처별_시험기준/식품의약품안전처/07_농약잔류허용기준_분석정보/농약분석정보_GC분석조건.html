@@ -1,0 +1,1143 @@
+
+
+
+<!DOCTYPE html>                                                   
+<!--[if IE 8]> <html lang="ko" class="ie8"> <![endif]-->  
+<!--[if IE 9]> <html lang="ko" class="ie9"> <![endif]-->  
+<!--[if !IE]><!--> <html lang="ko"> <!--<![endif]-->  
+<head>                                                                                           
+
+    
+
+
+<input type="hidden" id="cRootPath" value="/residue/" />
+<!-- Meta -->
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="">
+<meta name="author" content="">
+
+<!-- MFDS icon -->
+<link rel="shortcut icon" href="/residue/assets/mfds.ico">
+
+<!-- CSS Global Compulsory -->
+<link rel="stylesheet" href="/residue/assets/plugins/bootstrap/css/bootstrap.css">
+<link rel="stylesheet" href="/residue/assets/css/style.css">
+<link rel="stylesheet" href="/residue/assets/css/plugins/brand-buttons/brand-buttons.css">
+
+<!-- CSS Implementing Plugins -->
+<link rel="stylesheet" href="/residue/assets/plugins/line-icons/line-icons.css">
+<link rel="stylesheet" href="/residue/assets/plugins/font-awesome/css/font-awesome.min.css">
+<link rel="stylesheet" href="/residue/assets/css/jquery-ui-1.10.3.full.min.css">
+
+<!-- CSS Custom -->
+<link rel="stylesheet" href="/residue/assets/css/custom.css">
+<link rel="stylesheet" href="/residue/assets/_new/css/layout.css">	
+
+<!-- CSS Theme -->    
+<link rel="stylesheet" href="/residue/assets/css/themes/default.css" id="style_color">
+
+<!-- CSS Sky-Forms -->
+<link rel="stylesheet" href="/residue/assets/plugins/sky-forms/version-2.0.1/css/custom-sky-forms.css">
+<!--[if lt IE 9]>
+    <link rel="stylesheet" href="/residue/assets/plugins/sky-forms/version-2.0.1/css/sky-forms-ie8.css">
+<![endif]-->
+
+
+ 
+<!-- JS Global Compulsory -->
+<script type="text/javascript" src="/residue/assets/plugins/jquery-1.10.2.min.js"></script>
+<script type="text/javascript" src="/residue/assets/plugins/jquery-migrate-1.2.1.min.js"></script>
+<script type="text/javascript" src="/residue/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="/residue/assets/js/common.js"></script>
+<script type="text/javascript" src="/residue/assets/js/app.js"></script>
+<script type="text/javascript" src="/residue/assets/js/plugins/spin.js"></script>
+<script type="text/javascript" src="/residue/assets/plugins/jquery.placeholder.js"></script>
+<script type="text/javascript" src="/residue/assets/plugins/backstretch/jquery.backstretch.min.js"></script>
+<script type="text/javascript" src="/residue/assets/plugins/back-to-top.js"></script>
+<script type="text/javascript" src="/residue/assets/plugins/jquery-ui-1.10.3.full.min.js"></script>
+
+<script type="text/javascript" src="/residue/assets/js/jquery.gritter.min.js"></script>
+
+<link rel="stylesheet" href="/residue/assets/plugins/jquery.print-preview/css/print-preview.css" type="text/css" media="screen">
+<script type="text/javascript" src="/residue/assets/plugins/jquery.print-preview/jquery.print-preview.js"></script>
+
+<!-- Validation Form -->
+<script src="/residue/assets/plugins/sky-forms/version-2.0.1/js/jquery.validate.min.js"></script>
+<script src="/residue/assets/plugins/sky-forms/version-2.0.1/js/jquery.form.min.js"></script>
+
+<!--[if lt IE 9]>
+	<script src="/residue/assets/plugins/sky-forms/version-2.0.1/js/sky-forms-ie8.js"></script>
+	<script src="/residue/assets/plugins/html5.js"></script>
+	<script src="/residue/assets/plugins/respond.js"></script>
+<![endif]-->
+
+<!-- validator -->
+<link type="text/css" rel="stylesheet" href="/residue/jquery/jQuery-Validation-Engine-master/css/validationEngine.jquery.css" media="screen" />	
+<script src="/residue/jquery/jQuery-Validation-Engine-master/js/languages/jquery.validationEngine-ko.js" type="text/javascript"></script>
+<script src="/residue/jquery/jQuery-Validation-Engine-master/js/jquery.validationEngine.js" type="text/javascript"></script>
+
+<link type="text/css" rel="stylesheet" href="/residue/assets/_new/css/board.css" media="screen" />
+
+
+<title>잔류물질정보 - 잔류농약분석메뉴얼</title>
+	                   
+<script type="text/javascript">
+<!--
+
+	var mouseX = null;
+	var mouseY = null;
+	
+    jQuery(document).ready(function() {
+      	App.init();
+        //$.backstretch(["/residue/assets/img/bg/13.jpg"]);
+        
+        //마우스포지션
+    	$(document).mousemove(function(e){
+    		mouseX = e.clientX;
+    		mouseY = e.clientY;
+    	});
+        
+    	//ajax setting
+    	$.ajaxSetup({
+    		async: false,
+    		error: function(){alert("검색 서버와 통신 중 오류가 발생하였습니다. \n시스템 관리자에게 문의하세요.");},
+    		type: "GET"
+    	});
+    	
+    });
+
+//-->
+</script>
+</head>
+
+
+
+
+<body>
+<input type="hidden" id="cRootPath" value="/residue/" />
+<div id="spin"></div>
+<div class="wrapper">
+
+	
+
+
+
+<script type="text/javascript">
+<!--
+	jQuery(document).ready(function() {
+		
+		var acceptFlag = "";
+
+		if(acceptFlag != "Y"){
+			$('#accept-modal').modal({backdrop: 'static', keyboard: false });
+			$('#accept-modal').modal('show');
+		}
+
+		$('#enterBtn').click(function(){
+			if($("#acceptCheck").is(":checked")){
+				$.ajax({
+					type: "POST",
+					url: "/residue/ajax/accept.do",
+					success: function(result){
+						if(result=="success"){
+							$('#accept-modal').modal('hide');
+						}
+					}
+				});
+			}
+		});
+		
+	});
+//-->
+</script>
+
+<!--=== Accept layout ===-->
+<div class="modal fade bs-example-modal-lg" id="accept-modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-body" style="padding: 0;">
+					<img id="logo-header" src="/residue/assets/_new/img/accept_img.jpg" alt="이 사이트에서 제공되는 모든 정보는 반드시 일치하지는 않습니다. 참고자료만으로 활용하시기 바랍니다. all informatiln which are provided from this site does not certainly accord is not.">
+			</div>
+			<div class="modal-footer">
+		        <div class="form-inline pull-right">
+		            <div class="checkbox">
+		                <label>
+		                    <input type="checkbox" id="acceptCheck"> I Accept
+		                </label>
+		            </div>
+		            <button type="submit" class="btn btn-danger" id="enterBtn">Enter</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!--=== End Accept layout ===-->
+
+<!--=== Header ===-->    
+<div class="header header-v1" style="padding-bottom:0;">
+    <!-- Topbar -->
+    <div class="topbar-v1 margin-bottom-10">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <ul class="list-unstyled top-v1-contacts">
+                        <li>
+                            <!--  <i class="fa fa-envelope"></i> Email: <a href="mailto:info@htmlstream.com">aragaya06@korea.kr</a> -->
+							<i class="fa fa-envelope"></i> Email: aragaya06@korea.kr
+                        </li>
+                        <li>
+                            <i class="fa fa-phone"></i> 농약시험법문의: (043)719-4206  /  농약기준문의: (043)719-3865
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6">
+                    <ul class="list-unstyled top-v1-data">
+	                    <li><a href="/residue/"><i class="fa fa-home"></i></a></li>
+	                    
+	                    
+	                    	<li><a href="/residue/user/loginForm.do"> 로그인</a></li>
+	                    
+	                    <li><a href="/residue/sitemap.do"> 사이트맵</a></li>
+                    </ul>
+                </div>
+            </div>        
+        </div>
+    </div>
+    <!-- End Topbar -->
+
+    <!-- Navbar -->
+    <div class="navbar navbar-default" role="navigation">
+        <div class="container">
+            <!-- Brand and toggle get grouped for better mobile display -->
+            <div class="navbar-header" style="width:1000px; vertical-align:middle;">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-responsive-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/residue/">
+                    <img id="logo-header" src="/residue/assets/img/logo1-default.png" alt="식품의약품안전처">
+                </a>
+                <font size="6"><b><span class="color-green">잔류물질정보</span></b></font><font size="5"><b><span class="color-green">(Pesticides and Veterinary Drugs Information)</span></b></font>
+            </div>
+			
+            
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse navbar-responsive-collapse margin-bottom-10">
+                <ul class="nav navbar-nav">
+                	
+                		
+                		
+                			
+                		
+                		<li class="dropdown active">
+                			<a href="#" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-delay="0" data-close-others="false">
+                				농약<font size=2>(Pesticides)</font>
+                			</a>
+                			
+                			<ul class="dropdown-menu">
+		                		
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+               										
+			                							<a href="/residue/prd/mrls/list.do?menuKey=1&subMenuKey=161">
+			                								잔류허용기준 <font size=2>MRLs in Pesticide</font>
+			                							</a>
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+               										
+			                							<a href="/residue/prd/info/list.do?menuKey=1&subMenuKey=9">
+			                								농약정보 <font size=2>Pesticide Information</font>
+			                							</a>
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+		                			
+		                			
+		                				
+		                			
+		                			
+			                		
+               						<li class="dropdown-submenu ">
+               							
+               								
+               								
+	                							<a style="cursor: pointer;">
+	                								농약표준품 <font size=2>Pesticide Standards</font>
+	                							</a>
+               								
+               							
+               							
+                							<ul class="dropdown-menu">
+                								
+						                			
+						                			
+                									<li class="">
+		               									
+		               										
+                											
+                												<a href="/residue/prd/standard/list.do?menuKey=1&subMenuKey=261&subChildMenuKey=381">
+                													<i class="fa fa-chevron-circle-right"></i> 시약현황 조회 <font size=2>Search</font>
+                												</a>
+                											
+                										
+                									</li>
+                								
+                							</ul>
+                						
+               						</li>
+                				
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+               										
+			                							<a href="/residue/prd/progress/list.do?menuKey=1&subMenuKey=581">
+			                								수입식품 중 농약잔류허용기준 설정 진행 사항 <font size=2>Import tolerance application status</font>
+			                							</a>
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+		                			
+		                			
+		                			
+			                		
+			                			
+			                		
+               						<li class=" active">
+               							
+               								
+               									
+               										
+               										
+			                							<a href="/residue/prd/manual/gcRule.do?menuKey=1&subMenuKey=322">
+			                								농약분석정보 <font size=2>Pesticide Analytical Manual</font>
+			                							</a>
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+
+								
+								
+
+                			</ul>
+                			
+                		</li>
+                	
+                		
+                		
+                		<li class="dropdown ">
+                			<a href="#" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-delay="0" data-close-others="false">
+                				동물용의약품<font size=2>(Veterinary drugs)</font>
+                			</a>
+                			
+                			<ul class="dropdown-menu">
+		                		
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+               										
+			                							<a href="/residue/vd/info/list.do?menuKey=2&subMenuKey=82">
+			                								동물용의약품정보 <font size=2>Veterinary drugs Information</font>
+			                							</a>
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+               										
+			                							<a href="/residue/vd/mrls/list.do?menuKey=2&subMenuKey=83">
+			                								잔류허용기준 <font size=2>MRLs in Veterinary drugs</font>
+			                							</a>
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+		                			
+		                			
+		                				
+		                			
+		                			
+			                		
+               						<li class="dropdown-submenu ">
+               							
+               								
+               								
+	                							<a style="cursor: pointer;">
+	                								동물용의약품표준품 <font size=2>Veterinary drugs Standards</font>
+	                							</a>
+               								
+               							
+               							
+                							<ul class="dropdown-menu">
+                								
+						                			
+						                			
+                									<li class="">
+		               									
+		               										
+                											
+                												<a href="/residue/vd/standard/list.do?menuKey=2&subMenuKey=84&subChildMenuKey=401">
+                													<i class="fa fa-chevron-circle-right"></i> 시약현황 조회
+                												</a>
+                											
+                										
+                									</li>
+                								
+                							</ul>
+                						
+               						</li>
+                				
+		                			
+		                			
+		                				
+		                			
+		                			
+			                		
+               						<li class="dropdown-submenu ">
+               							
+               								
+               								
+	                							<a style="cursor: pointer;">
+	                								분석정보 <font size=2>Veterinary drugs Analytical Manual</font>
+	                							</a>
+               								
+               							
+               							
+                							<ul class="dropdown-menu">
+                								
+						                			
+						                			
+                									<li class="">
+		               									
+		               										
+                												<a href="/residue/vd/products/list.do?searchFlag=A&menuKey=2&subMenuKey=481&subChildMenuKey=482">
+                													<i class="fa fa-chevron-circle-right"></i> 축산물
+                												</a>
+                											
+                											
+                										
+                									</li>
+                								
+						                			
+						                			
+                									<li class="">
+		               									
+		               										
+                												<a href="/residue/vd/products/list.do?searchFlag=F&menuKey=2&subMenuKey=481&subChildMenuKey=483">
+                													<i class="fa fa-chevron-circle-right"></i> 수산물
+                												</a>
+                											
+                											
+                										
+                									</li>
+                								
+                							</ul>
+                						
+               						</li>
+                				
+
+								
+								
+
+                			</ul>
+                			
+                		</li>
+                	
+                		
+                		
+                		<li class="dropdown ">
+                			<a href="#" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-delay="0" data-close-others="false">
+                				자료실<font size=2>(downloads)</font>
+                			</a>
+                			
+                			<ul class="dropdown-menu">
+		                		
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+			                							<a href="/residue/article/list.do?boardKey=0&menuKey=4&subMenuKey=5">
+			                								농약<font size=2> Pesticides</font>
+			                							</a>
+               										
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+			                							<a href="/residue/article/list.do?boardKey=1&menuKey=4&subMenuKey=6">
+			                								동물용의약품 <font size=2>Veterinary drugs</font>
+			                							</a>
+               										
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+
+								
+								
+
+                			</ul>
+                			
+                		</li>
+                	
+                		
+                		
+                		<li class="dropdown ">
+                			<a href="" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-delay="0" data-close-others="false">
+                				관련사이트<font size=2>(related sites)</font>
+                			</a>
+                			
+                			<ul class="dropdown-menu">
+		                		
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+			                							<a href="/residue/prd/sitelink/list.do?searchFlag=PRD&menuKey=7&subMenuKey=541">
+			                								농약<font size=2> Pesticides</font>
+			                							</a>
+               										
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+			                							<a href="/residue/vd/sitelink/list.do?searchFlag=VD&menuKey=7&subMenuKey=542">
+			                								동물용의약품 <font size=2>Veterinary drugs</font>
+			                							</a>
+               										
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+
+								
+								
+
+                			</ul>
+                			
+                		</li>
+                	
+                </ul>
+            </div><!-- /navbar-collapse -->
+        </div>    
+    </div>            
+    <!-- End Navbar -->
+</div>
+<!--=== End Header ===-->
+	
+	<!--=== Content Part ===-->
+	<div class="container content" id="mainContent" style="padding-top: 0px;">
+		<div class="row margin-bottom-30" id="mainRow">
+			
+
+
+<!--Begin Sidebar Menu-->
+<div class="col-md-3">
+	<div class="snb">
+		<h2>농약<font size=2>(Pesticides)</font></h2>
+		<ul class="list-group sidebar-nav-v1 fa-fixed mt20" id="sidebar-nav">
+			
+	    		
+	    		
+	    		
+				
+					
+					
+						<li class="list-group-item ">
+							
+								
+								
+									<a href="/residue/prd/mrls/list.do?menuKey=1&subMenuKey=161">잔류허용기준 <font size=2>MRLs in Pesticide</font></a>
+								
+							
+						</li>
+					
+				
+			
+	    		
+	    		
+	    		
+				
+					
+					
+						<li class="list-group-item ">
+							
+								
+								
+									<a href="/residue/prd/info/list.do?menuKey=1&subMenuKey=9">농약정보 <font size=2>Pesticide Information</font></a>
+								
+							
+						</li>
+					
+				
+			
+	    		
+	    		
+	    		
+				
+					
+						<li class="list-group-item list-toggle ">
+							<a data-toggle="collapse" data-parent="#sidebar-nav" href="#261">농약표준품 <font size=2>Pesticide Standards</font></a>
+							<ul id="261" class="collapse ">
+								
+									
+									
+									<li class="">
+										
+											
+												
+													
+													
+														<a href="/residue/prd/standard/list.do?menuKey=1&subMenuKey=261&subChildMenuKey=381">
+															<i class="fa fa-chevron-circle-right"></i> 시약현황 조회 <font size=2>Search</font>
+														</a>
+													
+												
+											
+											
+										
+									</li>
+								
+							</ul>
+						</li>
+					
+					
+				
+			
+	    		
+	    		
+	    		
+				
+					
+					
+						<li class="list-group-item ">
+							
+								
+								
+									<a href="/residue/prd/progress/list.do?menuKey=1&subMenuKey=581">수입식품 중 농약잔류허용기준 설정 진행 사항 <font size=2>Import tolerance application status</font></a>
+								
+							
+						</li>
+					
+				
+			
+	    		
+	    		
+	    		
+	    			
+	    			
+	    		
+				
+					
+					
+						<li class="list-group-item active">
+							
+								
+								
+									<a href="/residue/prd/manual/gcRule.do?menuKey=1&subMenuKey=322">농약분석정보 <font size=2>Pesticide Analytical Manual</font></a>
+								
+							
+						</li>
+					
+				
+			
+		</ul>
+	</div>
+	
+	<!-- 서브배너 -->
+	<ul class="snb_banner mt20">
+		<li class="snb_b_01"><a href="/residue/contents/view.do?contentsKey=4">잔류농약 안전관리</a></li>
+		<li class="snb_b_02"><a href="/residue/contents/view.do?contentsKey=7">동물용의약품 안전관리</a></li>
+		<li class="snb_b_03"><a href="/residue/jfile/readDownloadFile.do?fileId=ETC&fileSeq=1">농약... 이젠 안심하세요<br /><span class="f_s_11">동영상 다운로드</span></a></li>
+	</ul>
+	<!-- //서브배너 -->
+      
+</div>
+<!--End Sidebar Menu-->
+
+			
+			<div class="col-md-9">
+				
+				<!-- 서브비주얼 -->
+				<div class="sub_visual">
+					<p><img src="/residue/assets/_new/img/sliders/sub_bg1.jpg" /></p>
+				</div>
+				<!-- //서브비주얼 -->
+
+				<!-- 서브네비게이션 -->
+				<div class="sub_nav margin-bottom-20">
+					<p><a href="/residue/"><img src="/residue/assets/_new/img/icon_home.gif" alt="홈으로" /> </a> > <a href="#none">농약<font size=2>(Pesticides)</font></a> > <a href="#none" class="on">농약분석정보 <font size=2>Pesticide Analytical Manual</font></a></p>
+				</div>
+				<!-- //서브네비게이션 -->
+				
+					
+				
+
+
+
+
+				<div class="tab-v2 margin-bottom-20">
+    <input type="hidden" name="menuKey"
+      value="1" /> <input type="hidden"
+      name="subMenuKey" value="322" /> <input
+      type="hidden" name="tabOrder" value="" />
+    <ul class="nav nav-tabs" id="tabs">
+      <li class="active"><a href="#gcrule" data-toggle="tab">GC분석조건</a></li>
+      <li><a href="#" data-toggle="tab" onclick="document.location.href='/residue/prd/manual/gcInfo.do?menuKey=1&subMenuKey=322'">GC분석정보</a></li>
+      <li><a href="#" data-toggle="tab" onclick="document.location.href='/residue/prd/manual/hplcRule.do?menuKey=1&subMenuKey=322'">HPLC분석조건</a></li>
+      <li><a href="#" data-toggle="tab" onclick="document.location.href='/residue/prd/manual/hplcInfo.do?menuKey=1&subMenuKey=322'">HPLC분석정보</a></li>
+      
+    </ul>
+
+
+    <div class="tab-content">
+
+      <!-- GC 분석조건 폼 -->
+      <!-- 2020.10.19
+      <div class="tab-pane fade in active" id="gcrule">
+        <div class="panel panel-u margin-bottom-10">
+          <div class="panel-heading">
+            <h3 class="panel-title">GC분석조건</h3>
+          </div>
+        </div>
+        <div class="panel-body">
+          <table class="table">
+            <strong> &nbsp;&nbsp;Table 1. Operating Conditions of
+              GC-ECD and GC-NPD</strong>
+
+          </table>
+          <table class="table table-bordered">
+            <tr>
+              <td align="center" bgcolor="FAFFF1"><strong>Parameters</strong></td>
+              <td colspan="5" align="center" bgcolor="F1F8FF"><strong>Conditions</strong></td>
+            </tr>
+            <tr>
+              <td align="center" bgcolor="FAFFF1"><strong>Detector</strong></td>
+              <td colspan="3" align="center" bgcolor="F1F8FF"><strong>ECD</strong></td>
+              <td colspan="2" align="center" bgcolor="F1F8FF"><strong>NPD</strong></td>
+            </tr>
+            <tr>
+              <td rowspan="2" align="center">Column</td>
+              <td align="center">DB-5</td>
+              <td align="center">DB-17</td>
+              <td align="center">SPB-608</td>
+              <td align="center">DB-5</td>
+              <td align="center">DB-17</td>
+            </tr>
+            <tr>
+              <td colspan="5" align="center">(30m×0.25㎜I.D., 0.25㎛d f )</td>
+            </tr>
+            <tr>
+              <td align="center">Column flow</td>
+              <td colspan="5" align="center">N<sub>2 </sub>(1.0ml/min,
+                constant flow)
+              </td>
+            </tr>
+            <tr>
+              <td align="center">Inj. Temp &amp; Inj. mode</td>
+              <td colspan="3" align="center">260℃, split mode(50:1)</td>
+              <td colspan="2" align="center">260℃, splitless mode<br>
+                (purge time 0.9min)
+              </td>
+            </tr>
+            <tr>
+              <td align="center">Detector Temp.</td>
+              <td colspan="3" align="center">280℃</td>
+              <td colspan="2" align="center">280℃</td>
+            </tr>
+            <tr>
+              <td align="center">Oven Temp.</td>
+              <td colspan="5" align="center">80℃(2min)-7℃/min-250℃-5℃/min-280℃(15min)
+                -10℃/min-300℃(10min)</td>
+            </tr>
+            <tr>
+              <td align="center">Injection Vol.</td>
+              <td colspan="5" align="center">1 ㎕</td>
+            </tr>
+            <tr>
+              <td align="center">Make up gas</td>
+              <td colspan="3" align="center">N<sub>2.</sub> 60㎖/min
+              </td>
+              <td colspan="2" align="center">N<sub>2.</sub> 5.0㎖/min <sub>
+              </sub></td>
+            </tr>
+            <tr>
+              <td align="center">H2 GAS</td>
+              <td colspan="3" align="center">-</td>
+              <td colspan="2" align="center">3.6㎖/min</td>
+            </tr>
+            <tr>
+              <td align="center">Air</td>
+              <td colspan="3" align="center">-</td>
+              <td colspan="2" align="center">60㎖/min</td>
+            </tr>
+          </table>
+          <br>
+          <table width="760" border="0" cellpadding="4" cellspacing="0"
+            class="table">
+
+            <strong> &nbsp;&nbsp;Table 2. Operating Conditions of
+              GC-FPD and MSD</strong>
+
+          </table>
+          <table width="760" border="0" cellpadding="2" cellspacing="1"
+            bgcolor="#CCCCCC" class="table table-bordered">
+            <tr>
+              <td align="center" bgcolor="FAFFF1"><strong>Parameters</strong></td>
+              <td colspan="3" align="center" bgcolor="F1F8FF"><strong>Conditions</strong></td>
+            </tr>
+            <tr>
+              <td align="center" bgcolor="FAFFF1"><strong>Detector</strong></td>
+              <td colspan="2" align="center" bgcolor="F1F8FF"><strong>FPD</strong></td>
+              <td align="center" bgcolor="F1F8FF"><strong>MSD</strong></td>
+            </tr>
+            <tr>
+              <td align="center">Mode</td>
+              <td align="center">sulfur</td>
+              <td align="center">phosphorus</td>
+              <td align="center">-</td>
+            </tr>
+            <tr>
+              <td rowspan="2" align="center">Column<br></td>
+              <td align="center">DB-5</td>
+              <td align="center">DB-5</td>
+              <td align="center">DB-5MS <br></td>
+            </tr>
+            <tr>
+              <td colspan="3" align="center">30m×0.25㎜I.D., 0.25㎛d f</td>
+            </tr>
+            <tr>
+              <td align="center">Column flow<br></td>
+              <td align="center">N<sub>2</sub><br> (1.0ml/min,
+                constant flow)<br></td>
+              <td align="center">He<br> (1.0ml/min, constant flow)<br></td>
+              <td align="center">He<br> (1.0ml/min, constant flow)
+              </td>
+            </tr>
+            <tr>
+              <td align="center">Inj. Temp &amp; Inj. mode<br></td>
+              <td align="center">250℃, splitless mode<br> (purge time
+                1min)<br></td>
+              <td align="center">250℃, split mode(30:1)<br></td>
+              <td align="center">260℃, splitless mode<br> (purge time
+                0.9min)<br>
+              </td>
+            </tr>
+            <tr>
+              <td align="center">Detector Temp.</td>
+              <td align="center">250℃</td>
+              <td align="center">260℃ <br>
+              </td>
+              <td align="center">-<br></td>
+            </tr>
+            <tr>
+              <td align="center">Oven Temp.</td>
+              <td align="center">80℃(2min)-10℃/min-<br> 240℃(22min)<br></td>
+              <td align="center">80℃(2min)-10℃/min-<br> 300℃(20min)
+              </td>
+              <td align="center">80℃(2min)-7℃/min-250℃-<br>
+                5℃/min-280℃(20min)<br> -10℃/min-300℃(5min)
+              </td>
+            </tr>
+            <tr>
+              <td align="center">Injection Vol.</td>
+              <td colspan="3" align="center">1 ㎕</td>
+            </tr>
+            <tr>
+              <td align="center">Make up gas</td>
+              <td colspan="2" align="center">N<sub>2.</sub> 5.0㎖/min
+              </td>
+              <td align="center">-</td>
+            </tr>
+            <tr>
+              <td align="center">H2 GAS</td>
+              <td align="center">65㎖/min</td>
+              <td align="center">80㎖/min</td>
+              <td align="center">-</td>
+            </tr>
+            <tr>
+              <td align="center">Mass range<br>
+              </td>
+              <td align="center">-</td>
+              <td align="center">-</td>
+              <td align="center">50-550</td>
+            </tr>
+            <tr>
+              <td align="center">solvent delay</td>
+              <td align="center">-</td>
+              <td align="center">-</td>
+              <td align="center">4min</td>
+            </tr>
+            <tr>
+              <td align="center">Electron impact</td>
+              <td align="center">-</td>
+              <td align="center">-</td>
+              <td align="center">70eV</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+      -->
+      <div class="tab-pane fade in active" id="gcrule">
+        <div class="panel panel-u margin-bottom-10">
+          <div class="panel-heading">
+            <h3 class="panel-title">GC분석조건</h3>
+          </div>
+        </div>
+        <div class="panel-body">
+          <table class="table">
+            <strong> &nbsp;&nbsp;Table 1. Operating Conditions of GC-ECD and GC-NPD</strong>
+          </table>
+          <table class="table table-bordered">
+            <tr>
+              <td align="center" bgcolor="FAFFF1"><strong>Parameters</strong></td>
+              <td colspan="5" align="center" bgcolor="F1F8FF"><strong>Conditions</strong></td>
+            </tr>
+            <tr>
+              <td align="center" bgcolor="FAFFF1"><strong>Detector</strong></td>
+              <td colspan="3" align="center" bgcolor="F1F8FF"><strong>ECD</strong></td>
+              <td colspan="2" align="center" bgcolor="F1F8FF"><strong>NPD</strong></td>
+            </tr>
+            <tr>
+              <td rowspan="2" align="center">Column</td>
+              <td align="center">DB-5</td>
+              <td align="center">DB-17</td>
+              <td align="center">DB-5</td>
+              <td align="center">DB-17</td>
+            </tr>
+            <tr>
+              <td colspan="4" align="center">(30 m × 0.25 mm, 0.25 μm)</td>
+            </tr>
+            <tr>
+              <td align="center">Column flow</td>
+              <td colspan="4" align="center">N<sub>2.</sub>또는 He (1.0 mL/min, constant flow)
+              </td>
+            </tr>
+            <tr>
+              <td align="center">Inj. Temp &amp; Inj. mode</td>
+              <td colspan="4" align="center">split mode(20 : 1)</td>
+            </tr>
+            <tr>
+              <td align="center">Detector Temp.</td>
+              <td colspan="4" align="center">280℃</td>
+            </tr>
+            <tr>
+              <td align="center">Oven Temp.</td>
+              <td colspan="4" align="center">80℃(2min)-7℃/min-250℃-5℃/min-280℃(20min)</td>
+            </tr>
+            <tr>
+              <td align="center">Injection Vol.</td>
+              <td colspan="4" align="center">-</td>
+            </tr>
+          </table>
+          <br>
+          <table width="760" border="0" cellpadding="4" cellspacing="0"
+            class="table">
+
+            <strong> &nbsp;&nbsp;Table 2. Operating Conditions of GC-FPD and GC-MSD</strong>
+
+          </table>
+          <table width="760" border="0" cellpadding="2" cellspacing="1"
+            bgcolor="#CCCCCC" class="table table-bordered">
+            <tr>
+              <td align="center" bgcolor="FAFFF1"><strong>Parameters</strong></td>
+              <td colspan="4" align="center" bgcolor="F1F8FF"><strong>Conditions</strong></td>
+            </tr>
+            <tr>
+              <td align="center" bgcolor="FAFFF1"><strong>Detector</strong></td>
+              <td colspan="2" align="center" bgcolor="F1F8FF"><strong>FPD</strong></td>
+              <td colspan="2" align="center" bgcolor="F1F8FF"><strong>MSD</strong></td>
+            </tr>
+            <tr>
+              <td rowspan="2" align="center">Column<br></td>
+              <td align="center">DB-5</td>
+              <td align="center">DB-17</td>
+              <td align="center">DB-5</td>
+              <td align="center">DB-17</td>
+            </tr>
+            <tr>
+              <td colspan="4" align="center">(30 m × 0.25 mm, 0.25 μm)</td>
+            </tr>
+            <tr>
+              <td align="center">Column flow<br></td>
+              <td colspan="2"  align="center">N<sub>2</sub> He</td>
+              <td colspan="2"  align="center">He</td>
+            </tr>
+            <tr>
+              <td align="center"><br></td>
+              <td colspan="2"  align="center">(1.0 mL/min, constant flow)</td>
+              <td colspan="2"  align="center">(0.8 mL/min, constant flow)</td>
+            </tr>
+            <tr>
+              <td align="center">Inj. Temp &amp; Inj. mode<br></td>
+              <td colspan="2"  align="center">splitless mode</td>
+              <td colspan="2"  align="center">splitless mode</td>
+            </tr>
+            <tr>
+              <td align="center">Detector Temp.</td>
+              <td colspan="2"  align="center">280℃</td>
+              <td colspan="2"  align="center">300℃<br>
+              </td>
+            </tr>
+            <tr>
+              <td align="center">Oven Temp.</td>
+              <td colspan="2"  align="center">80℃(2min)-7℃/min-250℃-5℃/min-280℃(20min)</td>
+              <td colspan="2"  align="center">70℃(3min)-20℃/min-180℃-5℃/min-300℃(7min)</td>
+            </tr>
+            <tr>
+              <td align="center">Solvent delay</td>
+              <td colspan="2"  align="center">-</td>
+              <td colspan="2"  align="center">4min</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+      <!-- GC 분석조건 폼 -->
+    </div>
+  </div>
+			
+			</div>
+			
+		</div>
+	</div>
+	<!--=== End Content Part ===-->
+	
+	<!--=== Copyright ===-->
+	<div class="copyright">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-7">						
+		            <p class="copyright-space">
+		            	 우)28159 충청북도 청주시 흥덕구 오송읍 오송생명2로 187 (식품의약품안전처)
+	                </p>
+				</div>
+				<div class="col-md-4">
+					<p class="copyright-space">
+					2015 &copy; Ministry of Food and Drug Safety. ALL Rights Reserved.
+					</p>	
+				</div>
+				<div class="col-md-1">
+					<img id="logo-footer" src="/residue/assets/img/logo2-default.png" class="pull-right" alt="식품의약품안전처" />
+				</div>
+			</div><!--/row-->
+		</div><!--/container-->	
+	</div><!--/copyright-->	
+	<!--=== End Copyright ===-->
+	
+</div><!--/wrapper-->
+
+</body>
+</html>

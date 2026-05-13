@@ -1,0 +1,1199 @@
+
+
+
+<!DOCTYPE html>                                                   
+<!--[if IE 8]> <html lang="ko" class="ie8"> <![endif]-->  
+<!--[if IE 9]> <html lang="ko" class="ie9"> <![endif]-->  
+<!--[if !IE]><!--> <html lang="ko"> <!--<![endif]-->  
+<head>                                                                                           
+
+    
+
+
+<input type="hidden" id="cRootPath" value="/residue/" />
+<!-- Meta -->
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="">
+<meta name="author" content="">
+
+<!-- MFDS icon -->
+<link rel="shortcut icon" href="/residue/assets/mfds.ico">
+
+<!-- CSS Global Compulsory -->
+<link rel="stylesheet" href="/residue/assets/plugins/bootstrap/css/bootstrap.css">
+<link rel="stylesheet" href="/residue/assets/css/style.css">
+<link rel="stylesheet" href="/residue/assets/css/plugins/brand-buttons/brand-buttons.css">
+
+<!-- CSS Implementing Plugins -->
+<link rel="stylesheet" href="/residue/assets/plugins/line-icons/line-icons.css">
+<link rel="stylesheet" href="/residue/assets/plugins/font-awesome/css/font-awesome.min.css">
+<link rel="stylesheet" href="/residue/assets/css/jquery-ui-1.10.3.full.min.css">
+
+<!-- CSS Custom -->
+<link rel="stylesheet" href="/residue/assets/css/custom.css">
+<link rel="stylesheet" href="/residue/assets/_new/css/layout.css">	
+
+<!-- CSS Theme -->    
+<link rel="stylesheet" href="/residue/assets/css/themes/default.css" id="style_color">
+
+<!-- CSS Sky-Forms -->
+<link rel="stylesheet" href="/residue/assets/plugins/sky-forms/version-2.0.1/css/custom-sky-forms.css">
+<!--[if lt IE 9]>
+    <link rel="stylesheet" href="/residue/assets/plugins/sky-forms/version-2.0.1/css/sky-forms-ie8.css">
+<![endif]-->
+
+
+ 
+<!-- JS Global Compulsory -->
+<script type="text/javascript" src="/residue/assets/plugins/jquery-1.10.2.min.js"></script>
+<script type="text/javascript" src="/residue/assets/plugins/jquery-migrate-1.2.1.min.js"></script>
+<script type="text/javascript" src="/residue/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="/residue/assets/js/common.js"></script>
+<script type="text/javascript" src="/residue/assets/js/app.js"></script>
+<script type="text/javascript" src="/residue/assets/js/plugins/spin.js"></script>
+<script type="text/javascript" src="/residue/assets/plugins/jquery.placeholder.js"></script>
+<script type="text/javascript" src="/residue/assets/plugins/backstretch/jquery.backstretch.min.js"></script>
+<script type="text/javascript" src="/residue/assets/plugins/back-to-top.js"></script>
+<script type="text/javascript" src="/residue/assets/plugins/jquery-ui-1.10.3.full.min.js"></script>
+
+<script type="text/javascript" src="/residue/assets/js/jquery.gritter.min.js"></script>
+
+<link rel="stylesheet" href="/residue/assets/plugins/jquery.print-preview/css/print-preview.css" type="text/css" media="screen">
+<script type="text/javascript" src="/residue/assets/plugins/jquery.print-preview/jquery.print-preview.js"></script>
+
+<!-- Validation Form -->
+<script src="/residue/assets/plugins/sky-forms/version-2.0.1/js/jquery.validate.min.js"></script>
+<script src="/residue/assets/plugins/sky-forms/version-2.0.1/js/jquery.form.min.js"></script>
+
+<!--[if lt IE 9]>
+	<script src="/residue/assets/plugins/sky-forms/version-2.0.1/js/sky-forms-ie8.js"></script>
+	<script src="/residue/assets/plugins/html5.js"></script>
+	<script src="/residue/assets/plugins/respond.js"></script>
+<![endif]-->
+
+<!-- validator -->
+<link type="text/css" rel="stylesheet" href="/residue/jquery/jQuery-Validation-Engine-master/css/validationEngine.jquery.css" media="screen" />	
+<script src="/residue/jquery/jQuery-Validation-Engine-master/js/languages/jquery.validationEngine-ko.js" type="text/javascript"></script>
+<script src="/residue/jquery/jQuery-Validation-Engine-master/js/jquery.validationEngine.js" type="text/javascript"></script>
+
+<link type="text/css" rel="stylesheet" href="/residue/assets/_new/css/board.css" media="screen" />
+
+
+<title>잔류물질정보 - 잔류농약분석메뉴얼</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+
+<script type="text/javascript">
+window.onload = function() {
+	
+};
+
+function excelDown(){
+	var f = document.forms['prdInfoForm'];
+	f.action		 	= "hplcInfoExcel.do";
+	f.submit();
+	f.action 			= "hplcInfo.do";
+}
+</script>	                   
+<script type="text/javascript">
+<!--
+
+	var mouseX = null;
+	var mouseY = null;
+	
+    jQuery(document).ready(function() {
+      	App.init();
+        //$.backstretch(["/residue/assets/img/bg/13.jpg"]);
+        
+        //마우스포지션
+    	$(document).mousemove(function(e){
+    		mouseX = e.clientX;
+    		mouseY = e.clientY;
+    	});
+        
+    	//ajax setting
+    	$.ajaxSetup({
+    		async: false,
+    		error: function(){alert("검색 서버와 통신 중 오류가 발생하였습니다. \n시스템 관리자에게 문의하세요.");},
+    		type: "GET"
+    	});
+    	
+    });
+
+//-->
+</script>
+</head>
+
+
+
+
+<body>
+<input type="hidden" id="cRootPath" value="/residue/" />
+<div id="spin"></div>
+<div class="wrapper">
+
+	
+
+
+
+<script type="text/javascript">
+<!--
+	jQuery(document).ready(function() {
+		
+		var acceptFlag = "";
+
+		if(acceptFlag != "Y"){
+			$('#accept-modal').modal({backdrop: 'static', keyboard: false });
+			$('#accept-modal').modal('show');
+		}
+
+		$('#enterBtn').click(function(){
+			if($("#acceptCheck").is(":checked")){
+				$.ajax({
+					type: "POST",
+					url: "/residue/ajax/accept.do",
+					success: function(result){
+						if(result=="success"){
+							$('#accept-modal').modal('hide');
+						}
+					}
+				});
+			}
+		});
+		
+	});
+//-->
+</script>
+
+<!--=== Accept layout ===-->
+<div class="modal fade bs-example-modal-lg" id="accept-modal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-body" style="padding: 0;">
+					<img id="logo-header" src="/residue/assets/_new/img/accept_img.jpg" alt="이 사이트에서 제공되는 모든 정보는 반드시 일치하지는 않습니다. 참고자료만으로 활용하시기 바랍니다. all informatiln which are provided from this site does not certainly accord is not.">
+			</div>
+			<div class="modal-footer">
+		        <div class="form-inline pull-right">
+		            <div class="checkbox">
+		                <label>
+		                    <input type="checkbox" id="acceptCheck"> I Accept
+		                </label>
+		            </div>
+		            <button type="submit" class="btn btn-danger" id="enterBtn">Enter</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!--=== End Accept layout ===-->
+
+<!--=== Header ===-->    
+<div class="header header-v1" style="padding-bottom:0;">
+    <!-- Topbar -->
+    <div class="topbar-v1 margin-bottom-10">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <ul class="list-unstyled top-v1-contacts">
+                        <li>
+                            <!--  <i class="fa fa-envelope"></i> Email: <a href="mailto:info@htmlstream.com">aragaya06@korea.kr</a> -->
+							<i class="fa fa-envelope"></i> Email: aragaya06@korea.kr
+                        </li>
+                        <li>
+                            <i class="fa fa-phone"></i> 농약시험법문의: (043)719-4206  /  농약기준문의: (043)719-3865
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6">
+                    <ul class="list-unstyled top-v1-data">
+	                    <li><a href="/residue/"><i class="fa fa-home"></i></a></li>
+	                    
+	                    
+	                    	<li><a href="/residue/user/loginForm.do"> 로그인</a></li>
+	                    
+	                    <li><a href="/residue/sitemap.do"> 사이트맵</a></li>
+                    </ul>
+                </div>
+            </div>        
+        </div>
+    </div>
+    <!-- End Topbar -->
+
+    <!-- Navbar -->
+    <div class="navbar navbar-default" role="navigation">
+        <div class="container">
+            <!-- Brand and toggle get grouped for better mobile display -->
+            <div class="navbar-header" style="width:1000px; vertical-align:middle;">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-responsive-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/residue/">
+                    <img id="logo-header" src="/residue/assets/img/logo1-default.png" alt="식품의약품안전처">
+                </a>
+                <font size="6"><b><span class="color-green">잔류물질정보</span></b></font><font size="5"><b><span class="color-green">(Pesticides and Veterinary Drugs Information)</span></b></font>
+            </div>
+			
+            
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse navbar-responsive-collapse margin-bottom-10">
+                <ul class="nav navbar-nav">
+                	
+                		
+                		
+                			
+                		
+                		<li class="dropdown active">
+                			<a href="#" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-delay="0" data-close-others="false">
+                				농약<font size=2>(Pesticides)</font>
+                			</a>
+                			
+                			<ul class="dropdown-menu">
+		                		
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+               										
+			                							<a href="/residue/prd/mrls/list.do?menuKey=1&subMenuKey=161">
+			                								잔류허용기준 <font size=2>MRLs in Pesticide</font>
+			                							</a>
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+               										
+			                							<a href="/residue/prd/info/list.do?menuKey=1&subMenuKey=9">
+			                								농약정보 <font size=2>Pesticide Information</font>
+			                							</a>
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+		                			
+		                			
+		                				
+		                			
+		                			
+			                		
+               						<li class="dropdown-submenu ">
+               							
+               								
+               								
+	                							<a style="cursor: pointer;">
+	                								농약표준품 <font size=2>Pesticide Standards</font>
+	                							</a>
+               								
+               							
+               							
+                							<ul class="dropdown-menu">
+                								
+						                			
+						                			
+                									<li class="">
+		               									
+		               										
+                											
+                												<a href="/residue/prd/standard/list.do?menuKey=1&subMenuKey=261&subChildMenuKey=381">
+                													<i class="fa fa-chevron-circle-right"></i> 시약현황 조회 <font size=2>Search</font>
+                												</a>
+                											
+                										
+                									</li>
+                								
+                							</ul>
+                						
+               						</li>
+                				
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+               										
+			                							<a href="/residue/prd/progress/list.do?menuKey=1&subMenuKey=581">
+			                								수입식품 중 농약잔류허용기준 설정 진행 사항 <font size=2>Import tolerance application status</font>
+			                							</a>
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+		                			
+		                			
+		                			
+			                		
+			                			
+			                		
+               						<li class=" active">
+               							
+               								
+               									
+               										
+               										
+			                							<a href="/residue/prd/manual/gcRule.do?menuKey=1&subMenuKey=322">
+			                								농약분석정보 <font size=2>Pesticide Analytical Manual</font>
+			                							</a>
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+
+								
+								
+
+                			</ul>
+                			
+                		</li>
+                	
+                		
+                		
+                		<li class="dropdown ">
+                			<a href="#" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-delay="0" data-close-others="false">
+                				동물용의약품<font size=2>(Veterinary drugs)</font>
+                			</a>
+                			
+                			<ul class="dropdown-menu">
+		                		
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+               										
+			                							<a href="/residue/vd/info/list.do?menuKey=2&subMenuKey=82">
+			                								동물용의약품정보 <font size=2>Veterinary drugs Information</font>
+			                							</a>
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+               										
+			                							<a href="/residue/vd/mrls/list.do?menuKey=2&subMenuKey=83">
+			                								잔류허용기준 <font size=2>MRLs in Veterinary drugs</font>
+			                							</a>
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+		                			
+		                			
+		                				
+		                			
+		                			
+			                		
+               						<li class="dropdown-submenu ">
+               							
+               								
+               								
+	                							<a style="cursor: pointer;">
+	                								동물용의약품표준품 <font size=2>Veterinary drugs Standards</font>
+	                							</a>
+               								
+               							
+               							
+                							<ul class="dropdown-menu">
+                								
+						                			
+						                			
+                									<li class="">
+		               									
+		               										
+                											
+                												<a href="/residue/vd/standard/list.do?menuKey=2&subMenuKey=84&subChildMenuKey=401">
+                													<i class="fa fa-chevron-circle-right"></i> 시약현황 조회
+                												</a>
+                											
+                										
+                									</li>
+                								
+                							</ul>
+                						
+               						</li>
+                				
+		                			
+		                			
+		                				
+		                			
+		                			
+			                		
+               						<li class="dropdown-submenu ">
+               							
+               								
+               								
+	                							<a style="cursor: pointer;">
+	                								분석정보 <font size=2>Veterinary drugs Analytical Manual</font>
+	                							</a>
+               								
+               							
+               							
+                							<ul class="dropdown-menu">
+                								
+						                			
+						                			
+                									<li class="">
+		               									
+		               										
+                												<a href="/residue/vd/products/list.do?searchFlag=A&menuKey=2&subMenuKey=481&subChildMenuKey=482">
+                													<i class="fa fa-chevron-circle-right"></i> 축산물
+                												</a>
+                											
+                											
+                										
+                									</li>
+                								
+						                			
+						                			
+                									<li class="">
+		               									
+		               										
+                												<a href="/residue/vd/products/list.do?searchFlag=F&menuKey=2&subMenuKey=481&subChildMenuKey=483">
+                													<i class="fa fa-chevron-circle-right"></i> 수산물
+                												</a>
+                											
+                											
+                										
+                									</li>
+                								
+                							</ul>
+                						
+               						</li>
+                				
+
+								
+								
+
+                			</ul>
+                			
+                		</li>
+                	
+                		
+                		
+                		<li class="dropdown ">
+                			<a href="#" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-delay="0" data-close-others="false">
+                				자료실<font size=2>(downloads)</font>
+                			</a>
+                			
+                			<ul class="dropdown-menu">
+		                		
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+			                							<a href="/residue/article/list.do?boardKey=0&menuKey=4&subMenuKey=5">
+			                								농약<font size=2> Pesticides</font>
+			                							</a>
+               										
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+			                							<a href="/residue/article/list.do?boardKey=1&menuKey=4&subMenuKey=6">
+			                								동물용의약품 <font size=2>Veterinary drugs</font>
+			                							</a>
+               										
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+
+								
+								
+
+                			</ul>
+                			
+                		</li>
+                	
+                		
+                		
+                		<li class="dropdown ">
+                			<a href="" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-delay="0" data-close-others="false">
+                				관련사이트<font size=2>(related sites)</font>
+                			</a>
+                			
+                			<ul class="dropdown-menu">
+		                		
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+			                							<a href="/residue/prd/sitelink/list.do?searchFlag=PRD&menuKey=7&subMenuKey=541">
+			                								농약<font size=2> Pesticides</font>
+			                							</a>
+               										
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+		                			
+		                			
+		                			
+			                		
+               						<li class=" ">
+               							
+               								
+               									
+               										
+			                							<a href="/residue/vd/sitelink/list.do?searchFlag=VD&menuKey=7&subMenuKey=542">
+			                								동물용의약품 <font size=2>Veterinary drugs</font>
+			                							</a>
+               										
+               										
+               									
+               								
+               								
+               							
+               							
+               						</li>
+                				
+
+								
+								
+
+                			</ul>
+                			
+                		</li>
+                	
+                </ul>
+            </div><!-- /navbar-collapse -->
+        </div>    
+    </div>            
+    <!-- End Navbar -->
+</div>
+<!--=== End Header ===-->
+	
+	<!--=== Content Part ===-->
+	<div class="container content" id="mainContent" style="padding-top: 0px;">
+		<div class="row margin-bottom-30" id="mainRow">
+			
+
+
+<!--Begin Sidebar Menu-->
+<div class="col-md-3">
+	<div class="snb">
+		<h2>농약<font size=2>(Pesticides)</font></h2>
+		<ul class="list-group sidebar-nav-v1 fa-fixed mt20" id="sidebar-nav">
+			
+	    		
+	    		
+	    		
+				
+					
+					
+						<li class="list-group-item ">
+							
+								
+								
+									<a href="/residue/prd/mrls/list.do?menuKey=1&subMenuKey=161">잔류허용기준 <font size=2>MRLs in Pesticide</font></a>
+								
+							
+						</li>
+					
+				
+			
+	    		
+	    		
+	    		
+				
+					
+					
+						<li class="list-group-item ">
+							
+								
+								
+									<a href="/residue/prd/info/list.do?menuKey=1&subMenuKey=9">농약정보 <font size=2>Pesticide Information</font></a>
+								
+							
+						</li>
+					
+				
+			
+	    		
+	    		
+	    		
+				
+					
+						<li class="list-group-item list-toggle ">
+							<a data-toggle="collapse" data-parent="#sidebar-nav" href="#261">농약표준품 <font size=2>Pesticide Standards</font></a>
+							<ul id="261" class="collapse ">
+								
+									
+									
+									<li class="">
+										
+											
+												
+													
+													
+														<a href="/residue/prd/standard/list.do?menuKey=1&subMenuKey=261&subChildMenuKey=381">
+															<i class="fa fa-chevron-circle-right"></i> 시약현황 조회 <font size=2>Search</font>
+														</a>
+													
+												
+											
+											
+										
+									</li>
+								
+							</ul>
+						</li>
+					
+					
+				
+			
+	    		
+	    		
+	    		
+				
+					
+					
+						<li class="list-group-item ">
+							
+								
+								
+									<a href="/residue/prd/progress/list.do?menuKey=1&subMenuKey=581">수입식품 중 농약잔류허용기준 설정 진행 사항 <font size=2>Import tolerance application status</font></a>
+								
+							
+						</li>
+					
+				
+			
+	    		
+	    		
+	    		
+	    			
+	    			
+	    		
+				
+					
+					
+						<li class="list-group-item active">
+							
+								
+								
+									<a href="/residue/prd/manual/gcRule.do?menuKey=1&subMenuKey=322">농약분석정보 <font size=2>Pesticide Analytical Manual</font></a>
+								
+							
+						</li>
+					
+				
+			
+		</ul>
+	</div>
+	
+	<!-- 서브배너 -->
+	<ul class="snb_banner mt20">
+		<li class="snb_b_01"><a href="/residue/contents/view.do?contentsKey=4">잔류농약 안전관리</a></li>
+		<li class="snb_b_02"><a href="/residue/contents/view.do?contentsKey=7">동물용의약품 안전관리</a></li>
+		<li class="snb_b_03"><a href="/residue/jfile/readDownloadFile.do?fileId=ETC&fileSeq=1">농약... 이젠 안심하세요<br /><span class="f_s_11">동영상 다운로드</span></a></li>
+	</ul>
+	<!-- //서브배너 -->
+      
+</div>
+<!--End Sidebar Menu-->
+
+			
+			<div class="col-md-9">
+				
+				<!-- 서브비주얼 -->
+				<div class="sub_visual">
+					<p><img src="/residue/assets/_new/img/sliders/sub_bg1.jpg" /></p>
+				</div>
+				<!-- //서브비주얼 -->
+
+				<!-- 서브네비게이션 -->
+				<div class="sub_nav margin-bottom-20">
+					<p><a href="/residue/"><img src="/residue/assets/_new/img/icon_home.gif" alt="홈으로" /> </a> > <a href="#none">농약<font size=2>(Pesticides)</font></a> > <a href="#none" class="on">농약분석정보 <font size=2>Pesticide Analytical Manual</font></a></p>
+				</div>
+				<!-- //서브네비게이션 -->
+				
+					
+				
+
+
+
+
+				<form id="prdInfoForm" name="prdInfoForm" class="sky-form form-horizontal" action="hplcInfo.do?menuKey=1&amp;subMenuKey=322&amp;currentPageNo=1" method="post" enctype="multipart/form-data"><input type="hidden" name="_method" value="pet"/>
+<input id="currentPageNo" name="currentPageNo" type="hidden" value="1"/>
+<input type="hidden" name="menuKey" value="1" />
+<input type="hidden" name="subMenuKey" value="322" />
+<input type="hidden" name="tabOrder" value="" />
+
+<div class="tab-v2 margin-bottom-20">
+		<ul class="nav nav-tabs" id="tabs">
+			<li><a href="#" data-toggle="tab" onclick="document.location.href='/residue/prd/manual/gcRule.do?menuKey=1&subMenuKey=322&currentPageNo=1'">GC분석조건</a></li>
+			<li><a href="#" data-toggle="tab" onclick="document.location.href='/residue/prd/manual/gcInfo.do?menuKey=1&subMenuKey=322&currentPageNo=1'"">GC분석정보</a></li>
+			<li><a href="#" data-toggle="tab" onclick="document.location.href='/residue/prd/manual/hplcRule.do?menuKey=1&subMenuKey=322&currentPageNo=1'">HPLC분석조건</a></li>
+			<li class="active"><a href="#hplcInfo" data-toggle="tab">HPLC분석정보</a></li>
+			
+		</ul>
+		
+		<div class="tab-content">
+		
+				<!--HPLC분석정보 폼--> 
+			<div class="tab-pane fade in active" id="hplcInfo">
+				<div class="panel panel-u margin-bottom-10">
+					<div class="panel-heading">
+						<h3 class="panel-title">HPLC분석정보</h4>
+					</div>
+				<div class="panel-body">
+					<div class="input-group col-xd-2 " style="float:left;">
+	                	<select id="gubunName" name="gubunName" class="form-control col-lg-3">
+							<option value="" selected="selected">구분 선택</option>
+							
+								<option value="1">UVD-Mixture 1</option>
+							
+								<option value="2">UVD-Mixture 2</option>
+							
+								<option value="3">UVD-Mixture 3</option>
+							
+								<option value="4">FLD</option>
+							
+						</select>
+					</div>
+					<div class="input-group col-xs-4" style="float:left;">
+						<input id="searchPN" name="searchValue" class="form-control col-lg-3 input-sm" placeholder="검색어를 입력하세요." type="text" value=""/>
+					</div>
+					<div class="input-group col-xs-2" style="float:left;">
+						<button class="btn-u btn-u-sm btn-u-blue" type="submit">검색</button>
+					</div>
+					
+					<div class="input-group col-xs-2 pull-right">
+						<a class="btn-u btn-u-orange" style="float:right;" onclick="excelDown();">엑셀로 저장</a>
+					</div>
+				</div>
+				</div>
+				<div class="mt20">
+					<div class="panel mt10">
+						<table cellpadding="0" class="tb_base">
+							<colgroup>
+								<col width="50px" />
+								<col width="80px"/>
+								<col width="80px" />
+								<col width="100px" />
+								<col width="80px" />
+								<col width="80px" />
+								<col width="80px" />
+								<col width="50px" />
+							</colgroup>
+							<thead>
+								<tr>
+								<th>NO</th>
+								<th>구분</th>
+								<th>공전번호<br>(The number in Korea Food Code)</th>
+								<th>농약명<br/>(Pesticide name)</th>
+								<th>머무름시간(min)<br/>(Retention time )</th>
+								<th>농도(ppm)<br/>(Concentration )</th>
+								<th>농약분석<br/>정보<br/>(information for pesticide analysis)</th>
+								
+								</tr>
+							</thead>
+							<tbody>
+								
+								<tr>
+									<th class="text-center">1</th>
+									<td class="text-center">UVD-Mixture 3</td>
+									<td class="text-center">농산물(417)</td>
+									<td class="text-center">플루벤디아마이드(Flubendiamide)</td>
+									<td class="text-center">29.9</td>
+									<td class="text-center">0.8</td>
+									<td class="text-center">
+										
+										
+										-
+										
+									</td>
+									
+								</tr>
+								
+								<tr>
+									<th class="text-center">2</th>
+									<td class="text-center">UVD-Mixture 2</td>
+									<td class="text-center">농산물(344)</td>
+									<td class="text-center">피라졸레이트(Pyrazolate)</td>
+									<td class="text-center">33.5</td>
+									<td class="text-center">4.8</td>
+									<td class="text-center">
+										
+										
+										-
+										
+									</td>
+									
+								</tr>
+								
+								<tr>
+									<th class="text-center">3</th>
+									<td class="text-center">UVD-Mixture 3</td>
+									<td class="text-center">농산물(409), 인삼(63)</td>
+									<td class="text-center">아미설브롬(Amisulbrom)</td>
+									<td class="text-center">35.2</td>
+									<td class="text-center">0.8</td>
+									<td class="text-center">
+										
+										
+										-
+										
+									</td>
+									
+								</tr>
+								
+								<tr>
+									<th class="text-center">4</th>
+									<td class="text-center">UVD-Mixture 3</td>
+									<td class="text-center"></td>
+									<td class="text-center">피리벤족심(Pyribenzoxim)</td>
+									<td class="text-center">37.5</td>
+									<td class="text-center">0.8</td>
+									<td class="text-center">
+										
+										
+										-
+										
+									</td>
+									
+								</tr>
+								
+								<tr>
+									<th class="text-center">5</th>
+									<td class="text-center">FLD</td>
+									<td class="text-center">농산물(36),식육(11)</td>
+									<td class="text-center">메티오카브(Methiocarb)</td>
+									<td class="text-center">15.7</td>
+									<td class="text-center">3.2</td>
+									<td class="text-center">
+										
+										
+										-
+										
+									</td>
+									
+								</tr>
+								
+								<tr>
+									<th class="text-center">6</th>
+									<td class="text-center">UVD-Mixture 2</td>
+									<td class="text-center">농산물(416)</td>
+									<td class="text-center">클로란트라닐리프롤(Chlorantraniliprole)</td>
+									<td class="text-center">21.7</td>
+									<td class="text-center">2.3</td>
+									<td class="text-center">
+										
+										
+										-
+										
+									</td>
+									
+								</tr>
+								
+								<tr>
+									<th class="text-center">7</th>
+									<td class="text-center">UVD-Mixture 1</td>
+									<td class="text-center">농산물(232)</td>
+									<td class="text-center">트리사이클라졸(Tricyclazole)</td>
+									<td class="text-center">9.2</td>
+									<td class="text-center">4.0</td>
+									<td class="text-center">
+										
+										
+										-
+										
+									</td>
+									
+								</tr>
+								
+								<tr>
+									<th class="text-center">8</th>
+									<td class="text-center">UVD-Mixture 2</td>
+									<td class="text-center">농산물(399)</td>
+									<td class="text-center">사이플루메토펜(Cyflumetofen)</td>
+									<td class="text-center">37.7</td>
+									<td class="text-center">5.8</td>
+									<td class="text-center">
+										
+										
+										-
+										
+									</td>
+									
+								</tr>
+								
+								<tr>
+									<th class="text-center">9</th>
+									<td class="text-center">UVD-Mixture 3</td>
+									<td class="text-center">농산물(327)</td>
+									<td class="text-center">오리사스트로빈(Orysastrobin)</td>
+									<td class="text-center">25.3</td>
+									<td class="text-center">0.8</td>
+									<td class="text-center">
+										
+										
+										-
+										
+									</td>
+									
+								</tr>
+								
+								<tr>
+									<th class="text-center">10</th>
+									<td class="text-center">UVD-Mixture 1</td>
+									<td class="text-center">농산물(395)</td>
+									<td class="text-center">플루오피콜라이드(Fluopicolide)</td>
+									<td class="text-center">26.7</td>
+									<td class="text-center">38.4</td>
+									<td class="text-center">
+										
+										
+										-
+										
+									</td>
+									
+								</tr>
+								
+								<tr>
+									<th class="text-center">11</th>
+									<td class="text-center">UVD-Mixture 2</td>
+									<td class="text-center">농산물(374)</td>
+									<td class="text-center">알라니카브(Alanycarb)</td>
+									<td class="text-center">28.5</td>
+									<td class="text-center">29.4</td>
+									<td class="text-center">
+										
+										
+										-
+										
+									</td>
+									
+								</tr>
+								
+								<tr>
+									<th class="text-center">12</th>
+									<td class="text-center">FLD</td>
+									<td class="text-center">농산물(269)</td>
+									<td class="text-center">메톨카브(Metolcarb)</td>
+									<td class="text-center">8.6</td>
+									<td class="text-center">5.0</td>
+									<td class="text-center">
+										
+										
+										-
+										
+									</td>
+									
+								</tr>
+								
+								<tr>
+									<th class="text-center">13</th>
+									<td class="text-center">UVD-Mixture 1</td>
+									<td class="text-center">농산물(413)</td>
+									<td class="text-center">퀴노클라민(Quinoclamine)</td>
+									<td class="text-center">14.4</td>
+									<td class="text-center">3.0</td>
+									<td class="text-center">
+										
+										
+										-
+										
+									</td>
+									
+								</tr>
+								
+								<tr>
+									<th class="text-center">14</th>
+									<td class="text-center">FLD</td>
+									<td class="text-center">농산물(82),식육(29)</td>
+									<td class="text-center">에티오펜카브(Ethiofencarb)</td>
+									<td class="text-center">11.1</td>
+									<td class="text-center">3.4</td>
+									<td class="text-center">
+										
+										
+										-
+										
+									</td>
+									
+								</tr>
+								
+								<tr>
+									<th class="text-center">15</th>
+									<td class="text-center">UVD-Mixture 1</td>
+									<td class="text-center">농산물(303)</td>
+									<td class="text-center">포클로르페뉴론(Forchlorfenuron)</td>
+									<td class="text-center">17.6</td>
+									<td class="text-center">0.9</td>
+									<td class="text-center">
+										
+										
+										-
+										
+									</td>
+									
+								</tr>
+								
+							</tbody>
+									
+						</table>			
+					</div>
+				</div>
+			<!--GC분석정보 폼--> 
+			
+			<div class="form-inline">
+				<div class="form-group" style="margin-left:5px;" >
+				<p class="margin-bottom-0">
+					<i class="fa fa-list-ol"></i>
+					총 68건, 현재페이지: 1/5
+				</p>
+				</div>
+				<div class="form-group pull-right" >
+					<select id="recordCountPerPage" name="recordCountPerPage" class="form-control" onchange="$('#prdInfoForm').submit();">
+						<option value="15" selected="selected">화면표시 15줄</option>
+						<option value="25">화면표시 25줄</option>
+						<option value="35">화면표시 35줄</option>
+						<option value="50">화면표시 50줄</option>
+					</select>
+				</div>		   
+			</div> 
+	</div>  	
+	<!--Pagination-->
+    <div class="text-center">
+   		<ul class="pagination pagination-sm">
+	<li><a href="#" onclick="cfnPageLink(1); return false;" alt="처음"><i class="fa fa-angle-double-left"></i></a></li>
+	<li><a href="#" onclick="cfnPageLink(1); return false;"  alt="이전 10 페이지 이동" ><i class="fa fa-angle-left"></i></a></li>
+	<li class="active"><a href="javascript://"><strong>1</strong></a></li>
+	<li><a href="#" onclick="cfnPageLink(2); return false;" alt="2">2</a></li>
+	<li><a href="#" onclick="cfnPageLink(3); return false;" alt="3">3</a></li>
+	<li><a href="#" onclick="cfnPageLink(4); return false;" alt="4">4</a></li>
+	<li><a href="#" onclick="cfnPageLink(5); return false;" alt="5">5</a></li>
+	<li><a href="#" onclick="cfnPageLink(5); return false;" alt="다음 10 페이지 이동"><i class="fa fa-angle-right"></i></a></li>
+	<li><a href="#" onclick="cfnPageLink(5); return false;" alt="마지막"><i class="fa fa-angle-double-right"></i></a></li>
+</ul>
+
+    
+    </div>
+    </div>
+    <!--End Pagination-->
+</div>
+</form>
+			
+			</div>
+			
+		</div>
+	</div>
+	<!--=== End Content Part ===-->
+	
+	<!--=== Copyright ===-->
+	<div class="copyright">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-7">						
+		            <p class="copyright-space">
+		            	 우)28159 충청북도 청주시 흥덕구 오송읍 오송생명2로 187 (식품의약품안전처)
+	                </p>
+				</div>
+				<div class="col-md-4">
+					<p class="copyright-space">
+					2015 &copy; Ministry of Food and Drug Safety. ALL Rights Reserved.
+					</p>	
+				</div>
+				<div class="col-md-1">
+					<img id="logo-footer" src="/residue/assets/img/logo2-default.png" class="pull-right" alt="식품의약품안전처" />
+				</div>
+			</div><!--/row-->
+		</div><!--/container-->	
+	</div><!--/copyright-->	
+	<!--=== End Copyright ===-->
+	
+</div><!--/wrapper-->
+
+</body>
+</html>

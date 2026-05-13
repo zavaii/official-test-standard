@@ -1,0 +1,409 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="ko">
+	<head>
+		<meta http-equiv="Content-Type"	content="text/html;charset=utf-8" />
+		<title>환경시험검사 종합운영시스템</title>
+		<script type="text/javascript" src="/qaqcnew/template/_js/jquery/jquery-1.7.1.min.js"></script>
+<script type="text/javascript" src="/qaqcnew/template/_js/jquery/plugin/jquery.debug.js"></script>
+<script type="text/javascript" src="/qaqcnew/template/_js/jquery/plugin/jquery.watermark.js"></script>
+<script type="text/javascript" src="/qaqcnew/template/_js/jquery/plugin/to21/jquery.to21.lang-ko.js"></script>
+<script type="text/javascript" src="/qaqcnew/template/_js/jquery/plugin/to21/jquery.to21.min.js"></script>
+<script type="text/javascript" src="/qaqcnew/template/_js/jquery/plugin/to21/jquery.to21.textbox.min.js"></script>
+<script type="text/javascript" src="/qaqcnew/template/_js/jquery/plugin/to21/jquery.to21.selectbox.min.js"></script>
+<script type="text/javascript" src="/qaqcnew/template/_js/jquery/plugin/to21/jquery.maskedinput-1.3.min.js"></script>
+<script type="text/javascript" src="/qaqcnew/template/_js/jquery/plugin/date/jquery.date-ko.js"></script>
+
+<script type="text/javascript" src="/qaqcnew/template/_js/jquery/plugin/datepicker/jquery.datepick.min.js"></script>
+<script type="text/javascript" src="/qaqcnew/template/_js/jquery/plugin/datepicker/jquery.datepick.ext.min.js"></script>
+<script type="text/javascript" src="/qaqcnew/template/_js/jquery/plugin/datepicker/jquery.datepick.lang.js"></script>
+<script type="text/javascript" src="/qaqcnew/template/_js/jquery/plugin/datepicker/jquery.mousewheel.js"></script>
+
+<link type="text/css" rel="stylesheet" href="/qaqcnew/template/css/datepicker/jquery.datepick.css" >
+<link type="text/css" rel="stylesheet" href="/qaqcnew/template/css/datepicker/redmond.datepick.css" >
+<script type="text/javascript" src="/qaqcnew/template/_js/jquery/plugin/jquery.textOverFlow0.1.1.js"></script>
+<script type="text/javascript" src="/qaqcnew/template/_js/common/namespace.js?20230609"></script>
+<script type="text/javascript" src="/qaqcnew/template/_js/common/scripts.js"></script>
+
+<link type="text/css" rel="stylesheet" href="/qaqcnew/template/css/ckeditor/style.css">
+		<script type="text/javascript">
+	jQuery(function($){
+		var tab = $('.tab01');
+		tab.removeClass('js_off');
+		tab.css('height', tab.find('>ul>li>ul:visible').height()+40);
+		function onSelectTab(){
+			var t = $(this);
+			var myClass = t.parent('li').attr('class');
+			t.parents('.tab01:first').attr('class', 'tab01 '+myClass);
+			tab.css('height', t.next('ul').height()+40);
+		}
+		tab.find('>ul>li>a').click(onSelectTab);
+		
+		if(false) {
+			jQuery("#sm2").addClass("select");
+		} else if(false) {
+			jQuery("#sm3").addClass("select");
+		} else if(false) {
+			jQuery("#sm4").addClass("select");
+		} else if(false) {
+			jQuery("#sm5").addClass("select");
+		} else if(false) {
+			jQuery("#sm6").addClass("select");
+		} else if(false) {
+			jQuery("#sm7").addClass("select");
+		} else {
+			jQuery("#sm1").addClass("select");
+		}
+		jQuery("#focus").val('');
+	});
+	
+	function showTop(sArgMenuId) {
+		for (var i=1; i<5; i++){
+	   		if (i == sArgMenuId) {
+	   			jQuery("#Layer"+i).show();
+	   		} else {
+	   			jQuery("#Layer"+i).hide();
+		    }
+		}
+	}
+	
+	function hideSub() {
+	 	for (var i=1; i<5; i++) {
+	    jQuery("#Layer"+i).hide();
+	 	}
+	}
+	
+ </script>
+		<link type="text/css" rel="StyleSheet" href="/qaqcnew/template/css/qaqc/default.css" />
+		<script type="text/javascript">
+			jQuery(document).ready(function(){
+				
+			});
+		</script>
+	</head>
+	<body>
+		<form id="FrmError" name="FrmError" method="post" action="">
+		<div id="Wrap">
+			<!-- Header -->
+			
+<script type="text/javascript">
+	// HTTP프로토콜 HTTPS로 변경
+	var host = location.host;
+	if (host.indexOf("nier.go.kr") >= 0) {
+		if (document.location.protocol == 'http:') {
+		    document.location.href = document.location.href.replace('http:', 'https:');
+		}
+	}
+
+	function moveContents(key, focus) {
+		jQuery("#viewKey").val(key);
+		jQuery("#focus").val(focus);
+		Form.submit("frmDefault", namespace.simple + "simplepage.do", "");
+	};
+	
+	function popup(num) {
+		jQuery()
+		if (num == 1){
+			var popUrl = "/qaqcnew/simple/popup1.do;jsessionid=0D6C3079B8EEDB38AB4EBCC601EF91B1";
+			window.open(popUrl, '개인정보처리방침', 'width=700, height=600, resizable=yes, scrollbars=yes')
+		} else{
+			var popUrl = "/qaqcnew/simple/popup2.do;jsessionid=0D6C3079B8EEDB38AB4EBCC601EF91B1";
+			window.open(popUrl, '저작권정책', 'width=700, height=600, resizable=yes, scrollbars=yes')
+		}
+	}
+	
+	function getLoginPage() {
+		var protocol = "";
+		var host = location.host;
+		
+		if (host.indexOf("nier.go.kr") >= 0) {
+			protocol = "https://";
+		} else {
+			protocol = "http://";
+		}
+		Form.submit("frmDefault", protocol + host + "/qaqc/login/login.vm", "_blank");
+	}
+	
+	var initValue = function(){
+		/*jQuery("#Search_Area").val("");
+		jQuery("#search_value").val("");
+		jQuery("#currentPage").val("");
+		jQuery("#matrices").val("");
+		jQuery("#address").val("");*/
+		
+		jQuery("input").val("");
+		jQuery("select").val("");
+	}
+	
+	function moveBoard(num) { 
+		initValue();
+		if(num == 01) {
+			Form.submit("frmDefault", "/qaqcnew/organcondition/organconditionlist.do", "");
+		} else if(num == 02) {			
+			Form.submit("frmDefault", "/qaqcnew/verifyorgan/verifyorganlist.do", "");
+		} else if(num == 03) {
+			Form.submit("frmDefault", "/qaqcnew/standard/standardlist.do", "");
+		} else if(num == 04) {
+			jQuery("#board_division").val("03");
+			Form.submit("frmDefault", "/qaqcnew/equipment/equipmentlist.do", "");
+		} else if(num == 05) {
+			jQuery("#board_division").val("02");
+			Form.submit("frmDefault", "/qaqcnew/faq/faqlist.do", "");
+		} else if(num == 06) {
+			jQuery("#board_division").val("04");
+			Form.submit("frmDefault", "/qaqcnew/report/reportlist.do", "");
+		} else if(num == 07) {
+			jQuery("#board_division").val('03');
+			Form.submit("frmDefault", "/qaqcnew/notice/noticelist.do", "");
+		} else if(num == 08) {
+			Form.submit("frmDefault", "/qaqcnew/reference/referencelist.do", "");
+		} else if(num == 09) {
+			Form.submit("frmDefault", "/qaqcnew/leader/leaderlist.do", "");
+		} else if(num == 10) {
+			Form.submit("frmDefault", "/qaqcnew/lawreference/lawreferencelist.do", "");
+		} else if(num == 11) {
+			jQuery("#board_division").val('01');
+			Form.submit("frmDefault", "/qaqcnew/notice/noticelist.do", "");
+		} else if(num == 12) {
+			jQuery("#board_division").val('02');
+			Form.submit("frmDefault", "/qaqcnew/notice/noticelist.do", "");
+		} else if(num == 13) {
+			jQuery("#board_division").val("02");
+			Form.submit("frmDefault", "/qaqcnew/faq/evaluationfaqlist.do", "");
+		} else if(num == 14) {
+			jQuery("#board_division").val("02");
+			Form.submit("frmDefault", "/qaqcnew/faq/criterionfaqlist.do", "");
+		} else if(num == 15) {
+// 			jQuery("#board_division").val("07");
+			Form.submit("frmDefault", "/qaqcnew/cmnc/communicationBoardlist.do", "");
+		} else if(num == 16) {
+			jQuery("#focus").val("3");
+			boardIdExistChk();
+			jQuery("#board_id").val("BRD000000013");
+			Form.submit("frmDefault", "/qaqcnew/standard/standardCommonBoardList.do", "");
+		} else if(num == 17) {
+			jQuery("#focus").val("3");
+			boardIdExistChk();
+			jQuery("#board_id").val("BRD000000014");
+			Form.submit("frmDefault", "/qaqcnew/standard/standardCommonBoardList.do", "");
+		} else if(num == 18) {
+			jQuery("#focus").val("5");
+			boardIdExistChk();
+			jQuery("#board_id").val("BRD000000015");
+			Form.submit("frmDefault", "/qaqcnew/standard/standardCommonBoardList.do", "");
+		} else if(num == 19) {
+			jQuery("#focus").val("5");
+			Form.submit("frmDefault", "/qaqcnew/airtmsrequestapply/airtmsrequestapply.do", "");
+		} else if(num == 20) { //환경오염공정시험기준 업무담당자 및 연락처
+			jQuery("#focus").val("2");
+			Form.submit("frmDefault", "/qaqcnew/standard/standardContactList.do", "");
+		} else if(num == 21) {
+			jQuery("#focus").val("1");
+			Form.submit("frmDefault", "/qaqcnew/faq/typeApprovalfaqlist.do", "");
+		} else if(num == 22) {
+			jQuery("#focus").val("2");
+			Form.submit("frmDefault", "/qaqcnew/faq/performanceTestfaqlist.do", "");
+		} else if(num == 23) {
+			jQuery("#focus").val("3");
+			Form.submit("frmDefault", "/qaqcnew/faq/simpleMeasurefaqlist.do", "");
+		} else if(num == 24) { //간이측정기 성능인증 현황
+			Form.submit("frmDefault", "/qaqcnew/simplemeasure/simplemeasurelist.do", "");
+		} else {
+			Form.submit("frmDefault", "/qaqcnew/main.do", "");
+		}
+	}
+	
+	function boardIdExistChk(){
+		if( jQuery("#board_id").length == 0 ){
+			jQuery(".SubContents").append("<input type=\"hidden\" id=\"board_id\" name=\"board_id\" value=\"\"/>");
+		}
+	}
+
+</script>
+<div id="header">
+	<div class="skipNav">
+		<a href="#topMenu">주메뉴바로가기</a> <a href="#contArea">본문바로가기</a>
+	</div>
+	<div class="LogoArea" onmouseover="hideSub()">
+		<H1><a href="/qaqcnew/"><img src="/qaqcnew/template/images/qaqc/logo.png" alt="국립환경과학원 환경시험검사종합운영시스템" /></a></H1>
+		<dl>
+			<dt class="skip">유틸메뉴</dt>
+			<dd class="txt1"><a href="/qaqcnew/">HOME</a></dd>
+			<dd class="txt1"><a href="javascript:moveContents('simpleurl.sitemap', '1');">사이트맵</a></dd>
+			<dd class="txt2"><a href="javascript:getLoginPage();">로그인</a></dd>
+		</dl>
+	</div>
+	<div id="tmbg"> 
+		<dl class="MnbList" id="topMenu">
+			<dt class="skip">주메뉴</dt>
+			<dd class="Mnb1">
+				<strong><a href="javascript:moveContents('simpleurl.evaluation01', '1');" onmouseover="showTop('1')" onfocus="showTop('1');">숙련도시험/현장평가</a></strong>
+				<div class="sub1" id="Layer1">
+					<div>
+						<ul>
+							<li><a href="javascript:moveContents('simpleurl.evaluation01', '1');">숙련도시험/현장평가 소개</a></li>  
+							<li><a href="javascript:moveContents('simpleurl.evaluation04', '2');">금년도사업계획</a></li>
+							<li><a href="javascript:moveContents('simpleurl.evaluation05', '3');">전년도 정도관리 결과</a></li>
+							<li><a href="javascript:moveBoard('02');">정도관리 검증기관현황</a></li>
+							<li><a href="javascript:moveBoard('13');">FAQ</a></li>
+						</ul>
+					</div>
+				</div>
+			</dd>
+			<dd class="Mnb2">
+				<strong><a href="javascript:moveContents('simpleurl.standard01', 1);" onmouseover="showTop('2')" onfocus="showTop('2');">환경오염공정시험기준</a></strong>
+				<div class="sub2" id="Layer2">
+					<div>
+						<ul>
+							<li><a href="javascript:moveContents('simpleurl.standard01', '1');">환경오염공정시험기준</a></li>
+							<li><a href="javascript:moveBoard('20');">업무담당자 및 연락처</a></li>
+							<li><a href="javascript:moveBoard('17');">FAQ</a></li>
+						</ul>
+					</div>
+				</div>
+			</dd>
+			<dd class="Mnb3">
+				<strong><a href="javascript:moveContents('simpleurl.equipment01', '1');" onmouseover="showTop('3')" onfocus="showTop('3');">환경측정기기 형식승인 / 정도검사 / 간이측정기</a></strong>
+				<div class="sub3" id="Layer3">
+					<div>
+						<ul>
+							<li><a href="javascript:moveContents('simpleurl.equipment01', '1');">형식승인</a></li>
+							<li><a href="javascript:moveContents('simpleurl.equipment02', '2');">정도검사</a></li>
+							<li><a href="javascript:moveContents('simpleurl.equipment03', '3');">간이측정기 성능인증</a></li>
+						</ul>
+					</div>
+				</div>
+			</dd>
+			<dd class="Mnb4">
+				<strong><a href="/qaqcnew/notice/noticelist.do" onmouseover="showTop('4')" onfocus="showTop('4');">알림마당</a></strong>
+				<div class="sub4" id="Layer4">
+					<div>
+						<ul>
+							<li><a href="javascript:moveBoard('07');">공지사항</a></li>
+							<li><a href="javascript:moveBoard('08');">자료실</a></li>
+							<li><a href="javascript:moveContents('simpleurl.notice01', '3');">담당자</a></li>
+							<li><a href="javascript:moveContents('simpleurl.notice02', '4');">찾아오시는 길</a></li>
+						</ul>
+					</div>
+				</div>
+			</dd>
+		</dl>
+	</div>
+	<input type="hidden" id="viewKey" name="viewKey" value="" >
+	<input type="hidden" id="focus" name="focus" value="" >
+	<input type="hidden" id="pageList" name="pageList" value="" >	
+</div>
+			<!-- Header -->
+			<!-- Contents -->
+			<div id="Contents">
+				<div id="ContentsIn">
+					<!-- SubContents -->
+					<div id="SubConts">
+						<table width="100%" cellspacing="0" cellpadding="0" summary="Access denied">
+							<tr><td height="600" align="center">
+								<img alt="error" src="/qaqcnew/template/images/error/error.gif" />
+							</td></tr>
+							<tr><td height="50" align="center">
+								<!-- <a href="http://qaqc.nier.go.kr" class="LinkBlue" style="font-weight: bold;">[ 환경시험검사 종합운영시스템 ]</a> -->
+							</td></tr>
+						</table>
+					</div>
+					<!-- SubContents -->
+				</div>
+			</div>
+			<!-- Contents -->
+			<!-- Footer -->
+			
+	<script type="text/javascript">
+		function moveOrganSite(obj) {
+			var anchor = jQuery(obj).next();
+
+			if (jQuery(obj).val() != "") {
+				jQuery(anchor).attr("href", jQuery(obj).val());
+				jQuery(anchor).find("img").attr("title", jQuery(obj).find("option:selected").attr("title"));
+				jQuery(anchor).attr("target", "_blur");
+			}
+		}
+	</script>
+<div id="footer" onmouseover="hideSub()">
+	<div class="skip"><h3>하단 홈페이지 정보</h3></div>
+	<div id="footer1">
+		<div class="footlist1">
+			<ul>
+				<li class="fst">
+					<a href="javascript:popup('1');" title="개인정보처리방침 새창열기">개인정보처리방침</a>
+				</li>
+				<li><a href="https://privacy.kisa.or.kr" title="개인정보침해신고센터 새창열기" onclick="window.open(this.href, '개인정보침해신고센터', ''); return false">개인정보침해신고센터</a></li>
+				<li><a href="javascript:popup('2');" title="개인정보보호정책 새창열기">저작권정책</a></li>
+				<li><a href="javascript:moveContents('simpleurl.notice02', '4');">찾아오시는길</a></li>
+			</ul>
+			<p>
+				<label for="Footer1_EndListUrl" style="display:none;">기후에너지환경부/소속산하기관 바로가기</label>
+				<select name="Footer1_EndListUrl" id="Footer1_EndListUrl" title="기후에너지환경부/소속산하기관" onchange="moveOrganSite(this);">
+					<option selected="selected" value="" title="기후에너지환경부/소속산하기관">기후에너지환경부/소속산하기관</option>
+					<option value="http://www.keco.or.kr/" title="한국환경공단 새창으로 이동">- 한국환경공단</option>
+					<option value="http://www.me.go.kr/" title="기후에너지환경부 새창으로 이동">- 기후에너지환경부</option>
+					<option value="http://www.me.go.kr/hg/" title="한강유역환경청 새창으로 이동">- 한강유역환경청</option>
+					<option value="http://www.me.go.kr/ndg/" title="낙동강유역환경청 새창으로 이동">- 낙동강유역환경청</option>
+					<option value="http://www.me.go.kr/gg/" title="금강유역환경청 새창으로 이동">- 금강유역환경청</option>
+					<option value="http://www.me.go.kr/ysg/" title="영산강유역환경청 새창으로 이동">- 영산강유역환경청</option>
+					<option value="http://www.nier.go.kr/" title="국립환경과학원 새창으로 이동">- 국립환경과학원</option>
+					<option value="http://www.nibr.go.kr/" title="국립생물자원관 새창으로 이동">- 국립생물자원관</option>
+					<option value="http://ehrd.me.go.kr/" title="국립환경인력개발원 새창으로 이동">- 국립환경인력개발원</option>
+					<option value="http://www.me.go.kr/mamo/" title="수도권대기환경청 새창으로 이동">- 수도권대기환경청</option>
+					<option value="http://www.me.go.kr/wonju/" title="원주지방환경청 새창으로 이동">- 원주지방환경청</option>
+					<option value="http://www.me.go.kr/daegu/" title="대구지방환경청 새창으로 이동">- 대구지방환경청</option>
+					<option value="http://www.me.go.kr/smg/web/main.do" title="전주지방환경청 새창으로 이동">- 새만금지방환경청</option>
+					<!-- <option value="https://www.keco.or.kr/" title="한국환경자원공사 새창으로 이동">- 한국환경자원공사</option>  -->
+<!-- 					<option value="http://www.emc.or.kr/" title="환경관리공단 새창으로 이동">- 환경관리공단</option> -->
+					<option value="http://www.knps.or.kr/" title="국립공원관리공단 새창으로 이동">- 국립공원관리공단</option>
+					<option value="http://www.slc.or.kr/" title="수도권매립지관리공사 새창으로 이동">- 수도권매립지관리공사</option>
+					<option value="http://www.keiti.re.kr/" title="한국환경산업기술원 새창으로 이동">- 한국환경산업기술원</option>
+				</select>
+				<a href="#n"><img src="/qaqcnew/template/images/qaqc/btn_go_2.gif" id="organ_site" alt="기후에너지환경부/소속산하기관  새창으로 이동"/></a>
+				<label for="Footer2_EndListUrl" style="display:none;">시도보건환경연구원 바로가기</label>
+				<select name="Footer2_EndListUrl" id="Footer2_EndListUrl" title="시도보건환경연구원" onchange="moveOrganSite(this);">
+					<option selected="selected" value="" title="시도보건환경연구원">시도보건환경연구원</option>
+					<option value="http://ecopia.incheon.go.kr/" title="인천광역시보건환경연구원 새창으로 이동">- 인천광역시보건환경연구원</option>
+					<option value="http://ihe.busan.go.kr/" title="부산광역시보건환경연구원 새창으로 이동">- 부산광역시보건환경연구원</option>
+					<option value="http://www.daegu.go.kr/health/" title="대구광역시보건환경연구원 새창으로 이동">- 대구광역시보건환경연구원</option>
+					<option value="http://www.ulsan.go.kr/uihe/" title="울산광역시보건환경연구원 새창으로 이동">- 울산광역시보건환경연구원</option>
+					<option value="http://inhen.gyeongbuk.go.kr/" title="경상북도보건환경연구원 새창으로 이동">- 경상북도보건환경연구원</option>
+					<option value="http://www.gg.go.kr/gg_health" title="경기도보건환경연구원 새창으로 이동">- 경기도보건환경연구원</option>
+					<option value="http://knhe.gyeongnam.go.kr" title="경상남도보건환경연구원 새창으로 이동">- 경상남도보건환경연구원</option>
+					<option value="http://www.gihe.re.kr/" title="강원도보건환경연구원 새창으로 이동">- 강원도보건환경연구원</option>
+					<option value="http://here.cb21.net/index.do" title="충청북도보건환경연구원 새창으로 이동">- 충청북도보건환경연구원</option>
+					<option value="http://www.chungnam.go.kr/healthenvMain.do" title="충청남도보건환경연구원 새창으로 이동">- 충청남도보건환경연구원</option>
+					<option value="http://www.jihe.go.kr/" title="전라남도보건환경연구원 새창으로 이동">- 전라남도보건환경연구원</option>
+					<!-- <option value="http://sihe.seoul.go.kr/" title="서울특별시보건환경연구원 새창으로 이동">- 서울특별시보건환경연구원</option> -->
+					<option value="http://www.daejeon.go.kr/hea/index.do" title="대전광역시보건환경연구원 새창으로 이동">- 대전광역시보건환경연구원</option>
+					<option value="https://www.gwangju.go.kr/hevi/" title="광주광역시보건환경연구원 새창으로 이동">- 광주광역시보건환경연구원</option>
+				</select>
+				<a href="#n"><img src="/qaqcnew/template/images/qaqc/btn_go_2.gif" alt="시도보건환경연구원  새창으로 이동" /></a>
+			</p>
+		</div>
+	</div>		
+	<div id="footer2">
+		<div class="footlist2">
+			<div class="copy">
+				<div class="FootContact">문의처 : 정도관리 032)560-7981,7940 <span>/</span> 형식승인 032)560-8385 <span>/</span> 공정시험기준 운영 032)560-7902 <span>/</span> 시스템오류문의 02)6005-1290</div>
+				우) 22689 인천광역시 서구 환경로 42 (경서동 종합환경연구단지내)  &nbsp; Copyright ⓒ 2012 NIER. All rights Reserved.
+				<p>오늘 방문자수 : 2528   &nbsp;&nbsp;&nbsp;&nbsp;  전체 방문자수 : 3534902</p>
+			</div>
+			<div class="logo"><a href="http://www.nier.go.kr" target="_blank" title="국립환경과학원 사이트 새창열기"><img src="/qaqcnew/template/images/qaqc/footlogo.png" alt="국립환경과학원" /></a></div>
+		</div>
+	</div>
+</div>
+
+			<!-- Footer -->
+		</div>
+		</form>
+	</body>
+</html>
